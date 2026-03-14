@@ -1,23 +1,27 @@
-# 🚀 Getting Started with Azure DevOps MCP Server
+# Getting Started with Azure DevOps MCP Server (On-Premises)
 
-This guide will help you get started with the Azure DevOps MCP Server in different environments.
+This guide covers setting up the Azure DevOps MCP Server for use with Azure DevOps Server 2022.2 (on-premises) across different MCP clients.
 
-- [Prerequisites](#-prerequisites)
-- [Getting started with Visual Studio Code & GitHub Copilot](#️-visual-studio-code--github-copilot)
-- [Getting started with Visual Studio 2022 & GitHub Copilot](#%EF%B8%8F-visual-studio-2022--github-copilot)
-- [Getting started with GitHub Copilot CLI](#-using-mcp-server-with-github-copilot-cli)
-- [Getting started with Claude Code](#-using-mcp-server-with-claude-code)
-- [Getting started with Claude Desktop](#️-using-mcp-server-with-claude-desktop)
-- [Getting started with Cursor](#-using-mcp-server-with-cursor)
-- [Getting started with Opencode](#-using-mcp-server-with-opencode)
-- [Getting started with Kilocode](#-using-mcp-server-with-kilocode)
-- [Optimizing Your Experience](#-optimizing-your-experience)
+- [Prerequisites](#prerequisites)
+- [Authentication](#authentication)
+- [Getting started with Visual Studio Code & GitHub Copilot](#visual-studio-code--github-copilot)
+- [Getting started with Visual Studio 2022 & GitHub Copilot](#visual-studio-2022--github-copilot)
+- [Getting started with GitHub Copilot CLI](#using-mcp-server-with-github-copilot-cli)
+- [Getting started with Claude Code](#using-mcp-server-with-claude-code)
+- [Getting started with Claude Desktop](#using-mcp-server-with-claude-desktop)
+- [Getting started with Cursor](#using-mcp-server-with-cursor)
+- [Getting started with Opencode](#using-mcp-server-with-opencode)
+- [Getting started with Kilocode](#using-mcp-server-with-kilocode)
+- [Install from Source (Dev Mode)](#install-from-source-dev-mode)
+- [Optimizing Your Experience](#optimizing-your-experience)
 
-## 🕐 Prerequisites
-
-For the best experience, use Visual Studio Code and GitHub Copilot.
+## Prerequisites
 
 Before you begin, make sure you have:
+
+1. An Azure DevOps Server 2022.2 instance with a project collection (e.g. `https://tfs.company.com/DefaultCollection`)
+2. A Personal Access Token (PAT) with appropriate scopes for your collection
+3. [Node.js](https://nodejs.org/en/download) 20+
 
 ### For Visual Studio Code
 
@@ -30,47 +34,52 @@ Before you begin, make sure you have:
 1. Install [VS Studio 2022 version 17.14](https://learn.microsoft.com/en-us/visualstudio/releases/2022/release-history) or later
 2. Open a project in Visual Studio
 
-## 🍕 Installation Options
+## Authentication
 
-### ➡️ Visual Studio Code & GitHub Copilot
+The Azure DevOps MCP Server authenticates to your on-premises Azure DevOps Server using a **Personal Access Token (PAT)**.
 
-For the best experience, use Visual Studio Code and GitHub Copilot.
+### Creating a PAT
 
-#### ✨ One-Click Install
+1. Navigate to your Azure DevOps Server instance (e.g. `https://tfs.company.com/DefaultCollection`)
+2. Click your profile icon in the top right and select **Security**
+3. Under **Personal access tokens**, click **New Token**
+4. Give the token a name, select the appropriate scopes, and click **Create**
+5. Copy the token value -- you will not be able to see it again
 
-[![Install with NPX in VS Code](https://img.shields.io/badge/VS_Code-Install_AzureDevops_MCP_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=ado&config=%7B%20%22type%22%3A%20%22stdio%22%2C%20%22command%22%3A%20%22npx%22%2C%20%22args%22%3A%20%5B%22-y%22%2C%20%22%40azure-devops%2Fmcp%22%2C%20%22%24%7Binput%3Aado_org%7D%22%5D%7D&inputs=%5B%7B%22id%22%3A%20%22ado_org%22%2C%20%22type%22%3A%20%22promptString%22%2C%20%22description%22%3A%20%22Azure%20DevOps%20organization%20name%20%20%28e.g.%20%27contoso%27%29%22%7D%5D)
-[![Install with NPX in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_AzureDevops_MCP_Server-24bfa5?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=ado&quality=insiders&config=%7B%20%22type%22%3A%20%22stdio%22%2C%20%22command%22%3A%20%22npx%22%2C%20%22args%22%3A%20%5B%22-y%22%2C%20%22%40azure-devops%2Fmcp%22%2C%20%22%24%7Binput%3Aado_org%7D%22%5D%7D&inputs=%5B%7B%22id%22%3A%20%22ado_org%22%2C%20%22type%22%3A%20%22promptString%22%2C%20%22description%22%3A%20%22Azure%20DevOps%20organization%20name%20%20%28e.g.%20%27contoso%27%29%22%7D%5D)
+### Configuration
 
-After installation, select GitHub Copilot Agent Mode and refresh the tools list. Learn more about Agent Mode in the [VS Code Documentation](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode).
+Authentication is configured via two environment variables:
 
-#### 🧨 Install from Public Feed (Recommended)
+- `ADO_SERVER_URL` -- The full URL to your project collection (e.g. `https://tfs.company.com/DefaultCollection`)
+- `ADO_PAT` -- Your Personal Access Token
 
-This installation method is the easiest for all users of Visual Studio Code.
+These are passed to the MCP server through the `env` block in your MCP client configuration, as shown in the sections below.
 
-🎥 [Watch this quick start video to get up and running in under two minutes!](https://youtu.be/EUmFM6qXoYk)
+## Installation Options
 
-##### Steps
+### Visual Studio Code & GitHub Copilot
 
-In your project, add a `.vscode\mcp.json` file with the following content:
+#### Install from Public Feed (Recommended)
+
+In your project, add a `.vscode/mcp.json` file with the following content:
 
 ```json
 {
-  "inputs": [
-    {
-      "id": "ado_org",
-      "type": "promptString",
-      "description": "Azure DevOps organization name  (e.g. 'contoso')"
-    }
-  ],
   "servers": {
     "ado": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@azure-devops/mcp", "${input:ado_org}"]
+      "args": ["-y", "@azure-devops/mcp"],
+      "env": {
+        "ADO_SERVER_URL": "https://tfs.company.com/DefaultCollection",
+        "ADO_PAT": "your-personal-access-token-here"
+      }
     }
   }
 }
 ```
+
+Replace `ADO_SERVER_URL` with the URL of your Azure DevOps Server collection and `ADO_PAT` with your Personal Access Token.
 
 Save the file, then click 'Start'.
 
@@ -82,7 +91,7 @@ Click "Select Tools" and choose the available tools.
 
 ![configure mcp server tools](../docs/media/configure-mcp-server-tools.gif)
 
-> 💥 We strongly recommend creating a `.github\copilot-instructions.md` in your project and copying the contents from this [copilot-instructions.md](../.github/copilot-instructions.md) file. This will enhance your experience using the Azure DevOps MCP Server with GitHub Copilot Chat.
+> We strongly recommend creating a `.github/copilot-instructions.md` in your project and copying the contents from this [copilot-instructions.md](../.github/copilot-instructions.md) file. This will enhance your experience using the Azure DevOps MCP Server with GitHub Copilot Chat.
 
 ##### Start using it
 
@@ -91,123 +100,31 @@ Click "Select Tools" and choose the available tools.
 3. The server appears in the tools list.
 4. Try prompts like "List ADO projects".
 
-##### Using Token Authentication via Environment Variables
+### Visual Studio 2022 & GitHub Copilot
 
-For automated scenarios or when you want to use a token stored in an environment variable, you can use the `envvar` authentication type:
-
-1. **Set your token in the ADO_MCP_AUTH_TOKEN environment variable:**
-
-   ```bash
-   export ADO_MCP_AUTH_TOKEN="your-azure-devops-token"
-   ```
-
-2. **Update your `.vscode/mcp.json` to use token authentication:**
-   ```json
-   {
-     "inputs": [
-       {
-         "id": "ado_org",
-         "type": "promptString",
-         "description": "Azure DevOps organization name (e.g. 'contoso')"
-       }
-     ],
-     "servers": {
-       "ado": {
-         "type": "stdio",
-         "command": "npx",
-         "args": ["-y", "@azure-devops/mcp", "${input:ado_org}", "--authentication", "envvar"]
-       }
-     }
-   }
-   ```
-
-This approach is particularly useful for CI/pipeline scenarios or when you want to avoid interactive authentication and use another credential source.
-
-#### 🛠️ Install from Source (Dev Mode)
-
-This installation method is recommended for advanced users and contributors who want immediate access to the latest updates from the main branch. It is ideal if you are developing new tools, enhancing existing features, or maintaining a custom fork.
-
-> **Note:** For most users, installing from the public feed is simpler and preferred. Use the source installation only if you need the latest changes or are actively contributing to the project.
-
-##### Steps
-
-Clone the repository.
-
-Install dependencies:
-
-```sh
-npm install
-```
-
-Edit or add `.vscode/mcp.json`:
-
-```json
-{
-  "inputs": [
-    {
-      "id": "ado_org",
-      "type": "promptString",
-      "description": "Azure DevOps organization's name  (e.g. 'contoso')"
-    }
-  ],
-  "servers": {
-    "ado": {
-      "type": "stdio",
-      "command": "mcp-server-azuredevops",
-      "args": ["${input:ado_org}"]
-    }
-  }
-}
-```
-
-Start the Azure DevOps MCP Server.
-
-![start mcp server](../docs/media/start-mcp-server.gif)
-
-In chat, switch to [Agent Mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode).
-
-Click "Select Tools" and choose the available tools.
-
-![configure mcp server tools](../docs/media/configure-mcp-server-tools.gif)
-
-> 💥 We strongly recommend creating a `.github\copilot-instructions.md` in your project and copying the contents from this [copilot-instructions.md](../.github/copilot-instructions.md) file. This will help you get the best experience using the Azure DevOps MCP Server in GitHub Copilot Chat.
-
-### ➡️ Visual Studio 2022 & GitHub Copilot
-
-#### 🧨 Install from Public Feed (Recommended)
-
-This installation method is the easiest for all users of Visual Studio 2022.
-
-🎥 [Watch this quick start video to get up and running in under two minutes!](https://youtu.be/nz_Gn-WL7j0)
-
-##### Steps
+#### Install from Public Feed (Recommended)
 
 Add a `.mcp.json` file to the solution folder with the following content:
 
 ```json
 {
-  "inputs": [
-    {
-      "id": "ado_org",
-      "type": "promptString",
-      "description": "Azure DevOps organization name  (e.g. 'contoso')"
-    }
-  ],
   "servers": {
     "ado": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@azure-devops/mcp", "${input:ado_org}"]
+      "args": ["-y", "@azure-devops/mcp"],
+      "env": {
+        "ADO_SERVER_URL": "https://tfs.company.com/DefaultCollection",
+        "ADO_PAT": "your-personal-access-token-here"
+      }
     }
   }
 }
 ```
 
+Replace `ADO_SERVER_URL` with the URL of your Azure DevOps Server collection and `ADO_PAT` with your Personal Access Token.
+
 Save the file.
-
-Add your organization name by clicking on the `input` option.
-
-![start mcp server from visual studio 2022](../docs/media/start-mcp-server-from-vs.png)
 
 Open Copilot chat and switch to [Agent Mode](https://learn.microsoft.com/en-us/visualstudio/ide/copilot-agent-mode?view=vs-2022).
 
@@ -215,20 +132,19 @@ Click the "Tools" icon and choose the available tools.
 
 ![set tools to use in visual studio 2022](../docs/media/set-tools-from-vs.png)
 
-> 💥 We strongly recommend creating a `.github\copilot-instructions.md` in your project and copying the contents from this [copilot-instructions.md](../.github/copilot-instructions.md) file. This will enhance your experience using the Azure DevOps MCP Server with GitHub Copilot Chat.
+> We strongly recommend creating a `.github/copilot-instructions.md` in your project and copying the contents from this [copilot-instructions.md](../.github/copilot-instructions.md) file. This will enhance your experience using the Azure DevOps MCP Server with GitHub Copilot Chat.
 
 ##### Start using it
 
 > _Prerequisites:_ Visual Studio 2022 v17.14+, Agent mode enabled in Tools > Options > GitHub > Copilot > Copilot Chat.
 
 1. Switch to Agent mode in the Copilot Chat window.
-2. Enter your Azure DevOps organization name.
-3. Select desired `ado` tools.
-4. Try prompts like "List ADO projects".
+2. Select desired `ado` tools.
+3. Try prompts like "List ADO projects".
 
-For more details, see [Visual Studio MCP Servers documentation](https://learn.microsoft.com/en-us/visualstudio/ide/mcp-servers?view=vs-2022) and the [Getting Started Video](https://www.youtube.com/watch?v=oPFecZHBCkg).
+For more details, see [Visual Studio MCP Servers documentation](https://learn.microsoft.com/en-us/visualstudio/ide/mcp-servers?view=vs-2022).
 
-### 💻 Using MCP Server with GitHub Copilot CLI
+### Using MCP Server with GitHub Copilot CLI
 
 Use the Copilot CLI to interactively add the MCP server:
 
@@ -243,30 +159,37 @@ Alternatively, create or edit the configuration file `~/.copilot/mcp-config.json
   "mcpServers": {
     "ado": {
       "command": "npx",
-      "args": ["-y", "@azure-devops/mcp", "{Contoso}"],
+      "args": ["-y", "@azure-devops/mcp"],
+      "env": {
+        "ADO_SERVER_URL": "https://tfs.company.com/DefaultCollection",
+        "ADO_PAT": "your-personal-access-token-here"
+      },
       "tools": ["*"]
     }
   }
 }
 ```
 
-Replace `{Contoso}` with your Azure DevOps organization name.
+Replace `ADO_SERVER_URL` and `ADO_PAT` with your collection URL and Personal Access Token.
 
 For more information, see the [Copilot CLI documentation](https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli).
 
-### 🤖 Using MCP Server with Claude Code
+### Using MCP Server with Claude Code
 
-See https://docs.anthropic.com/en/docs/claude-code/mcp for general guidance on adding MCP Server to Claude Code experience.
+See https://docs.anthropic.com/en/docs/claude-code/mcp for general guidance on adding MCP servers to Claude Code.
 
 For the Azure DevOps MCP Server, use the following command:
 
 ```bash
-claude mcp add azure-devops -- npx -y @azure-devops/mcp Contoso
+claude mcp add azure-devops \
+  -e ADO_SERVER_URL=https://tfs.company.com/DefaultCollection \
+  -e ADO_PAT=your-personal-access-token-here \
+  -- npx -y @azure-devops/mcp
 ```
 
-Replace `Contoso` with your own organization name
+Replace the `ADO_SERVER_URL` and `ADO_PAT` values with your collection URL and Personal Access Token.
 
-### ✴️ Using MCP Server with Claude Desktop
+### Using MCP Server with Claude Desktop
 
 Open Claude Desktop and navigate to **File > Settings > Developer**. Click **Edit Config**.
 
@@ -279,58 +202,54 @@ Open the configuration file in your preferred editor (e.g., VS Code) and add the
   "mcpServers": {
     "ado": {
       "command": "npx",
-      "args": ["-y", "@azure-devops/mcp", "{Contoso}"]
+      "args": ["-y", "@azure-devops/mcp"],
+      "env": {
+        "ADO_SERVER_URL": "https://tfs.company.com/DefaultCollection",
+        "ADO_PAT": "your-personal-access-token-here"
+      }
     }
   }
 }
 ```
 
-Replace `{Contoso}` with your Azure DevOps organization name. Save the file and perform a hard restart of the Claude app.
+Replace `ADO_SERVER_URL` with your Azure DevOps Server collection URL and `ADO_PAT` with your Personal Access Token. Save the file and perform a hard restart of the Claude app.
 
 Start a new chat, then click the **Search and Tools** icon. The `ado` toolset should now be available.
 
 ![ADO tools in Claude Desktop](../docs/media/claude-desktop-getting-started-2.png)
 
-You’re ready to start using the Azure DevOps MCP Server in Claude Desktop. Try a simple request such as: `get list of ado projects`.
+You're ready to start using the Azure DevOps MCP Server in Claude Desktop. Try a simple request such as: `get list of ado projects`.
 
 For additional guidance on Claude Desktop, see the [Quickstart](https://modelcontextprotocol.io/quickstart/user#installing-the-filesystem-server).
 
-### 🍇 Using MCP Server with Cursor
+### Using MCP Server with Cursor
 
-To integrate the Azure DevOps MCP Server with Cursor, create a `.cursor\mcp.json` file and add your Azure DevOps organization to the `mcpServers` list.
+To integrate the Azure DevOps MCP Server with Cursor, create a `.cursor/mcp.json` file and add the following:
 
 ```json
 {
   "mcpServers": {
     "ado": {
       "command": "npx",
-      "args": ["-y", "@azure-devops/mcp", "{Contoso}"]
+      "args": ["-y", "@azure-devops/mcp"],
+      "env": {
+        "ADO_SERVER_URL": "https://tfs.company.com/DefaultCollection",
+        "ADO_PAT": "your-personal-access-token-here"
+      }
     }
   }
 }
 ```
 
-Replace `{Contoso}` with your actual Azure DevOps organization name.
+Replace `ADO_SERVER_URL` and `ADO_PAT` with your collection URL and Personal Access Token.
 
 Save the file, and when Cursor detects the MCP Server, click **Enable**.
 
 ![enable mcp server from cursor](../docs/media/enable-mcp-server-from-cursor.png)
 
-#### Start the Azure DevOps MCP Server
-
-Open the terminal and start the MCP Server with:
-
-```bash
-npx -y @azure-devops/mcp {Contoso}
-```
-
-Replace `Contoso` with your Azure DevOps organization.
-
 You can now use the Azure DevOps MCP Server tools directly in chat.
 
-📽️ [Azure DevOps MCP Server: Getting started with Cursor](https://youtu.be/550VPTnjYRg)
-
-### 🟢 Using MCP Server with Opencode
+### Using MCP Server with Opencode
 
 Add the Azure DevOps MCP server to your Opencode config file.
 
@@ -346,34 +265,36 @@ Add the `azure-devops` entry under the `mcp` key:
   "mcp": {
     "azure-devops": {
       "type": "local",
-      "command": ["npx", "-y", "@azure-devops/mcp", "<your-org>"],
+      "command": ["npx", "-y", "@azure-devops/mcp"],
+      "env": {
+        "ADO_SERVER_URL": "https://tfs.company.com/DefaultCollection",
+        "ADO_PAT": "your-personal-access-token-here"
+      },
       "enabled": true
     }
   }
 }
 ```
 
-Replace `<your-org>` with your Azure DevOps organization name (e.g. `contoso`).
-
-> **Note:** On first use, Opencode will trigger browser-based Microsoft account login.
+Replace `ADO_SERVER_URL` and `ADO_PAT` with your collection URL and Personal Access Token.
 
 > **Tip:** Limit loaded tools using domain filtering by appending `-d` flags to the command:
 >
 > ```json
-> "command": ["npx", "-y", "@azure-devops/mcp", "<your-org>", "-d", "core", "work", "work-items"]
+> "command": ["npx", "-y", "@azure-devops/mcp", "-d", "core", "work", "work-items"]
 > ```
 >
-> Available domains: `core`, `work`, `work-items`, `repositories`, `wiki`, `pipelines`, `search`, `test-plans`, `advanced-security`
+> Available domains: `core`, `work`, `work-items`, `repositories`, `wiki`, `pipelines`, `search`, `test-plans`
 
 For more on Opencode MCP configuration, see the [Opencode MCP docs](https://opencode.ai/docs/mcp-servers/).
 
-### ⬛ Using MCP Server with Kilocode
+### Using MCP Server with Kilocode
 
-Kilocode supports MCP servers at two levels — **global** (all workspaces) or **project** (repo-specific).
+Kilocode supports MCP servers at two levels -- **global** (all workspaces) or **project** (repo-specific).
 
-#### Option A — Global config
+#### Option A -- Global config
 
-1. Open the Kilocode pane → click the ⚙️ icon → **Agent Behaviour** → **MCP Servers**
+1. Open the Kilocode pane, click the settings icon, then **Agent Behaviour** then **MCP Servers**
 2. Click **Edit Global MCP** to open `mcp_settings.json`
 3. Add the `azure-devops` entry:
 
@@ -382,13 +303,17 @@ Kilocode supports MCP servers at two levels — **global** (all workspaces) or *
   "mcpServers": {
     "azure-devops": {
       "command": "npx",
-      "args": ["-y", "@azure-devops/mcp", "<your-org>"]
+      "args": ["-y", "@azure-devops/mcp"],
+      "env": {
+        "ADO_SERVER_URL": "https://tfs.company.com/DefaultCollection",
+        "ADO_PAT": "your-personal-access-token-here"
+      }
     }
   }
 }
 ```
 
-#### Option B — Project config
+#### Option B -- Project config
 
 Create `.kilocode/mcp.json` in your project root with the same content as above. This file can be committed to version control to share the setup with your team.
 
@@ -399,12 +324,88 @@ Create `.kilocode/mcp.json` in your project root with the same content as above.
 >   "mcpServers": {
 >     "azure-devops": {
 >       "command": "cmd",
->       "args": ["/c", "npx", "-y", "@azure-devops/mcp", "<your-org>"]
+>       "args": ["/c", "npx", "-y", "@azure-devops/mcp"],
+>       "env": {
+>         "ADO_SERVER_URL": "https://tfs.company.com/DefaultCollection",
+>         "ADO_PAT": "your-personal-access-token-here"
+>       }
 >     }
 >   }
 > }
 > ```
 
-Replace `<your-org>` with your Azure DevOps organization name. On first use, a browser window will open for Microsoft account login.
+Replace `ADO_SERVER_URL` and `ADO_PAT` with your collection URL and Personal Access Token.
 
 For more on Kilocode MCP configuration, see the [Kilocode MCP docs](https://kilo.ai/docs/automate/mcp/using-in-kilo-code).
+
+## Install from Source (Dev Mode)
+
+This installation method is recommended for advanced users and contributors who want immediate access to the latest updates from the main branch. It is ideal if you are developing new tools, enhancing existing features, or maintaining a custom fork.
+
+> **Note:** For most users, installing from the public feed is simpler and preferred. Use the source installation only if you need the latest changes or are actively contributing to the project.
+
+### Steps
+
+Clone the repository.
+
+Install dependencies:
+
+```sh
+npm install
+```
+
+Edit or add `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "ado": {
+      "type": "stdio",
+      "command": "mcp-server-azuredevops",
+      "args": [],
+      "env": {
+        "ADO_SERVER_URL": "https://tfs.company.com/DefaultCollection",
+        "ADO_PAT": "your-personal-access-token-here"
+      }
+    }
+  }
+}
+```
+
+Start the Azure DevOps MCP Server.
+
+![start mcp server](../docs/media/start-mcp-server.gif)
+
+In chat, switch to [Agent Mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode).
+
+Click "Select Tools" and choose the available tools.
+
+![configure mcp server tools](../docs/media/configure-mcp-server-tools.gif)
+
+> We strongly recommend creating a `.github/copilot-instructions.md` in your project and copying the contents from this [copilot-instructions.md](../.github/copilot-instructions.md) file. This will help you get the best experience using the Azure DevOps MCP Server in GitHub Copilot Chat.
+
+## Optimizing Your Experience
+
+### Domain Filtering
+
+You can limit the tools loaded by the MCP server by passing `-d` flags with specific domains:
+
+```json
+{
+  "servers": {
+    "ado": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@azure-devops/mcp", "-d", "core", "work", "work-items"],
+      "env": {
+        "ADO_SERVER_URL": "https://tfs.company.com/DefaultCollection",
+        "ADO_PAT": "your-personal-access-token-here"
+      }
+    }
+  }
+}
+```
+
+Available domains: `core`, `work`, `work-items`, `repositories`, `wiki`, `pipelines`, `search`, `test-plans`
+
+Loading only the domains you need reduces startup time and keeps the tool list focused.

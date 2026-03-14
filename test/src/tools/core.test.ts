@@ -60,20 +60,20 @@ describe("configureCoreTools", () => {
           id: "eb6e4656-77fc-42a1-9181-4c6d8e9da5d1",
           name: "Fabrikam-Fiber-TFVC",
           description: "Team Foundation Version Control projects.",
-          url: "https://dev.azure.com/fabrikam/_apis/projects/eb6e4656-77fc-42a1-9181-4c6d8e9da5d1",
+          url: "https://tfs.example.com/DefaultCollection/_apis/projects/eb6e4656-77fc-42a1-9181-4c6d8e9da5d1",
           state: "wellFormed",
         },
         {
           id: "6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c",
           name: "Fabrikam-Fiber-Git",
           description: "Git projects",
-          url: "https://dev.azure.com/fabrikam/_apis/projects/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c",
+          url: "https://tfs.example.com/DefaultCollection/_apis/projects/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c",
           state: "wellFormed",
         },
         {
           id: "281f9a5b-af0d-49b4-a1df-fe6f5e5f84d0",
           name: "TestGit",
-          url: "https://dev.azure.com/fabrikam/_apis/projects/281f9a5b-af0d-49b4-a1df-fe6f5e5f84d0",
+          url: "https://tfs.example.com/DefaultCollection/_apis/projects/281f9a5b-af0d-49b4-a1df-fe6f5e5f84d0",
           state: "wellFormed",
         },
       ]);
@@ -97,20 +97,20 @@ describe("configureCoreTools", () => {
               id: "eb6e4656-77fc-42a1-9181-4c6d8e9da5d1",
               name: "Fabrikam-Fiber-TFVC",
               description: "Team Foundation Version Control projects.",
-              url: "https://dev.azure.com/fabrikam/_apis/projects/eb6e4656-77fc-42a1-9181-4c6d8e9da5d1",
+              url: "https://tfs.example.com/DefaultCollection/_apis/projects/eb6e4656-77fc-42a1-9181-4c6d8e9da5d1",
               state: "wellFormed",
             },
             {
               id: "6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c",
               name: "Fabrikam-Fiber-Git",
               description: "Git projects",
-              url: "https://dev.azure.com/fabrikam/_apis/projects/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c",
+              url: "https://tfs.example.com/DefaultCollection/_apis/projects/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c",
               state: "wellFormed",
             },
             {
               id: "281f9a5b-af0d-49b4-a1df-fe6f5e5f84d0",
               name: "TestGit",
-              url: "https://dev.azure.com/fabrikam/_apis/projects/281f9a5b-af0d-49b4-a1df-fe6f5e5f84d0",
+              url: "https://tfs.example.com/DefaultCollection/_apis/projects/281f9a5b-af0d-49b4-a1df-fe6f5e5f84d0",
               state: "wellFormed",
             },
           ],
@@ -206,20 +206,20 @@ describe("configureCoreTools", () => {
           id: "eb6e4656-77fc-42a1-9181-4c6d8e9da5d1",
           name: "Fabrikam-Fiber-TFVC",
           description: "Team Foundation Version Control projects.",
-          url: "https://dev.azure.com/fabrikam/_apis/projects/eb6e4656-77fc-42a1-9181-4c6d8e9da5d1",
+          url: "https://tfs.example.com/DefaultCollection/_apis/projects/eb6e4656-77fc-42a1-9181-4c6d8e9da5d1",
           state: "wellFormed",
         },
         {
           id: "6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c",
           name: "Fabrikam-Fiber-Git",
           description: "Git projects",
-          url: "https://dev.azure.com/fabrikam/_apis/projects/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c",
+          url: "https://tfs.example.com/DefaultCollection/_apis/projects/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c",
           state: "wellFormed",
         },
         {
           id: "281f9a5b-af0d-49b4-a1df-fe6f5e5f84d0",
           name: "TestGit",
-          url: "https://dev.azure.com/fabrikam/_apis/projects/281f9a5b-af0d-49b4-a1df-fe6f5e5f84d0",
+          url: "https://tfs.example.com/DefaultCollection/_apis/projects/281f9a5b-af0d-49b4-a1df-fe6f5e5f84d0",
           state: "wellFormed",
         },
       ]);
@@ -255,14 +255,14 @@ describe("configureCoreTools", () => {
           id: "eb6e4656-77fc-42a1-9181-4c6d8e9da5d1",
           name: "Fabrikam-Fiber-TFVC",
           description: "Team Foundation Version Control projects.",
-          url: "https://dev.azure.com/fabrikam/_apis/projects/eb6e4656-77fc-42a1-9181-4c6d8e9da5d1",
+          url: "https://tfs.example.com/DefaultCollection/_apis/projects/eb6e4656-77fc-42a1-9181-4c6d8e9da5d1",
           state: "wellFormed",
         },
         {
           id: "6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c",
           name: "Fabrikam-Fiber-Git",
           description: "Git projects",
-          url: "https://dev.azure.com/fabrikam/_apis/projects/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c",
+          url: "https://tfs.example.com/DefaultCollection/_apis/projects/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c",
           state: "wellFormed",
         },
       ]);
@@ -295,16 +295,16 @@ describe("configureCoreTools", () => {
         {
           id: "564e8204-a90b-4432-883b-d4363c6125ca",
           name: "Quality assurance",
-          url: "https://dev.azure.com/fabrikam/_apis/projects/eb6e4656-77fc-42a1-9181-4c6d8e9da5d1/teams/564e8204-a90b-4432-883b-d4363c6125ca",
+          url: "https://tfs.example.com/DefaultCollection/_apis/projects/eb6e4656-77fc-42a1-9181-4c6d8e9da5d1/teams/564e8204-a90b-4432-883b-d4363c6125ca",
           description: "Testing staff",
-          identityUrl: "https://vssps.dev.azure.com/fabrikam/_apis/Identities/564e8204-a90b-4432-883b-d4363c6125ca",
+          identityUrl: "https://tfs.example.com/DefaultCollection/_apis/Identities/564e8204-a90b-4432-883b-d4363c6125ca",
         },
         {
           id: "66df9be7-3586-467b-9c5f-425b29afedfd",
           name: "Fabrikam-Fiber-TFVC Team",
-          url: "https://dev.azure.com/fabrikam/_apis/projects/eb6e4656-77fc-42a1-9181-4c6d8e9da5d1/teams/66df9be7-3586-467b-9c5f-425b29afedfd",
+          url: "https://tfs.example.com/DefaultCollection/_apis/projects/eb6e4656-77fc-42a1-9181-4c6d8e9da5d1/teams/66df9be7-3586-467b-9c5f-425b29afedfd",
           description: "The default project team.",
-          identityUrl: "https://vssps.dev.azure.com/fabrikam/_apis/Identities/66df9be7-3586-467b-9c5f-425b29afedfd",
+          identityUrl: "https://tfs.example.com/DefaultCollection/_apis/Identities/66df9be7-3586-467b-9c5f-425b29afedfd",
         },
       ]);
 
@@ -326,16 +326,16 @@ describe("configureCoreTools", () => {
             {
               id: "564e8204-a90b-4432-883b-d4363c6125ca",
               name: "Quality assurance",
-              url: "https://dev.azure.com/fabrikam/_apis/projects/eb6e4656-77fc-42a1-9181-4c6d8e9da5d1/teams/564e8204-a90b-4432-883b-d4363c6125ca",
+              url: "https://tfs.example.com/DefaultCollection/_apis/projects/eb6e4656-77fc-42a1-9181-4c6d8e9da5d1/teams/564e8204-a90b-4432-883b-d4363c6125ca",
               description: "Testing staff",
-              identityUrl: "https://vssps.dev.azure.com/fabrikam/_apis/Identities/564e8204-a90b-4432-883b-d4363c6125ca",
+              identityUrl: "https://tfs.example.com/DefaultCollection/_apis/Identities/564e8204-a90b-4432-883b-d4363c6125ca",
             },
             {
               id: "66df9be7-3586-467b-9c5f-425b29afedfd",
               name: "Fabrikam-Fiber-TFVC Team",
-              url: "https://dev.azure.com/fabrikam/_apis/projects/eb6e4656-77fc-42a1-9181-4c6d8e9da5d1/teams/66df9be7-3586-467b-9c5f-425b29afedfd",
+              url: "https://tfs.example.com/DefaultCollection/_apis/projects/eb6e4656-77fc-42a1-9181-4c6d8e9da5d1/teams/66df9be7-3586-467b-9c5f-425b29afedfd",
               description: "The default project team.",
-              identityUrl: "https://vssps.dev.azure.com/fabrikam/_apis/Identities/66df9be7-3586-467b-9c5f-425b29afedfd",
+              identityUrl: "https://tfs.example.com/DefaultCollection/_apis/Identities/66df9be7-3586-467b-9c5f-425b29afedfd",
             },
           ],
           null,
@@ -543,7 +543,7 @@ describe("configureCoreTools", () => {
       // Mock connection with serverUrl
       const mockConnectionWithUrl = {
         ...mockConnection,
-        serverUrl: "https://dev.azure.com/test-org",
+        serverUrl: "https://tfs.example.com/DefaultCollection",
       };
       (connectionProvider as jest.Mock).mockResolvedValue(mockConnectionWithUrl);
 
@@ -571,9 +571,9 @@ describe("configureCoreTools", () => {
       const params = { searchFilter: "john.doe@example.com" };
       const result = await handler(params);
 
-      expect(global.fetch).toHaveBeenCalledWith("https://vssps.dev.azure.com/test-org/_apis/identities?api-version=7.2-preview.1&searchFilter=General&filterValue=john.doe%40example.com", {
+      expect(global.fetch).toHaveBeenCalledWith("https://tfs.example.com/DefaultCollection/_apis/identities?api-version=7.1&searchFilter=General&filterValue=john.doe%40example.com", {
         headers: {
-          "Authorization": "Bearer fake-token",
+          "Authorization": "Basic " + Buffer.from(":fake-token").toString("base64"),
           "Content-Type": "application/json",
           "User-Agent": "Jest",
         },
@@ -606,7 +606,7 @@ describe("configureCoreTools", () => {
       (tokenProvider as jest.Mock).mockResolvedValue("fake-token");
       const mockConnectionWithUrl = {
         ...mockConnection,
-        serverUrl: "https://dev.azure.com/test-org",
+        serverUrl: "https://tfs.example.com/DefaultCollection",
       };
       (connectionProvider as jest.Mock).mockResolvedValue(mockConnectionWithUrl);
 
@@ -634,7 +634,7 @@ describe("configureCoreTools", () => {
       (tokenProvider as jest.Mock).mockResolvedValue("fake-token");
       const mockConnectionWithUrl = {
         ...mockConnection,
-        serverUrl: "https://dev.azure.com/test-org",
+        serverUrl: "https://tfs.example.com/DefaultCollection",
       };
       (connectionProvider as jest.Mock).mockResolvedValue(mockConnectionWithUrl);
 
@@ -661,7 +661,7 @@ describe("configureCoreTools", () => {
       (tokenProvider as jest.Mock).mockResolvedValue("fake-token");
       const mockConnectionWithUrl = {
         ...mockConnection,
-        serverUrl: "https://dev.azure.com/test-org",
+        serverUrl: "https://tfs.example.com/DefaultCollection",
       };
       (connectionProvider as jest.Mock).mockResolvedValue(mockConnectionWithUrl);
 
@@ -688,7 +688,7 @@ describe("configureCoreTools", () => {
       (tokenProvider as jest.Mock).mockResolvedValue("fake-token");
       const mockConnectionWithUrl = {
         ...mockConnection,
-        serverUrl: "https://dev.azure.com/test-org",
+        serverUrl: "https://tfs.example.com/DefaultCollection",
       };
       (connectionProvider as jest.Mock).mockResolvedValue(mockConnectionWithUrl);
 
@@ -712,7 +712,7 @@ describe("configureCoreTools", () => {
       (tokenProvider as jest.Mock).mockResolvedValue("fake-token");
       const mockConnectionWithUrl = {
         ...mockConnection,
-        serverUrl: "https://dev.azure.com/test-org",
+        serverUrl: "https://tfs.example.com/DefaultCollection",
       };
       (connectionProvider as jest.Mock).mockResolvedValue(mockConnectionWithUrl);
 

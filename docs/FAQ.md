@@ -1,33 +1,29 @@
 # Frequently Asked Questions
 
-Before you get started, ensure you follow the steps in the `README.md` file. This will help you get up and running and connected to your Azure DevOps organization.
+Before you get started, ensure you follow the steps in the `README.md` file. This will help you get up and running and connected to your Azure DevOps Server instance.
 
-## Does the MCP Server support both Azure DevOps Services and on-premises deployments?
+## Does this MCP Server support Azure DevOps Services (cloud)?
 
-This MCP Server supports only Azure DevOps Services. Several required API endpoints are not yet available for on-premises deployments. We currently do not have plans to support Azure DevOps on-prem.
+No. This fork targets **Azure DevOps Server 2022.2 (on-premises)** exclusively. Cloud-only features and authentication methods have been removed. For the cloud version, see the upstream [microsoft/azure-devops-mcp](https://github.com/microsoft/azure-devops-mcp) repository.
 
-## Can I connect to more than one organization at a time?
+## Can I connect to more than one collection at a time?
 
-No, you can connect to only one organization at a time. However, you can switch organizations as needed.
+No, you can connect to only one collection at a time via the `ADO_SERVER_URL` environment variable. You can switch collections by changing the URL.
 
 ## Can I set a default project instead of fetching the list every time?
 
-Currently, you need to fetch the list of projects so the LLM has context about the project name or ID. We plan to improve this experience in the future by leveraging prompts. In the meantime, you can set a default project name in your `copilot-instructions.md` file.
+Currently, you need to fetch the list of projects so the LLM has context about the project name or ID. You can set a default project name in your `copilot-instructions.md` file to avoid repeated lookups.
 
-## Are PAT's supported?
+## What authentication methods are supported?
 
-Sorry, PAT's are currently not supported in this local MCP Sever.
+Only **Personal Access Tokens (PAT)** are supported. Set the `ADO_PAT` environment variable with your token. The token is sent as HTTP Basic authentication (`Authorization: Basic base64(:PAT)`).
 
-## Is there a remote supported version of the MCP Server?
+To create a PAT: **User Settings > Personal Access Tokens > New Token** in your Azure DevOps Server web portal.
 
-At this time, only the local version of the MCP Server is supported.
+## What API version does this server use?
 
-## Are personal accounts supported?
+All REST API calls use **api-version=7.1**, which is the maximum stable version supported by Azure DevOps Server 2022.2.
 
-Unfortunately, personal accounts are not supported. To maintain a higher level of authentication and security, your account must be backed by Entra ID. If you receive an error message like this, it means you are using a personal account.
+## Is there a remote (hosted) version of the MCP Server?
 
-![image of login error for personal accounts](./media/personal-accounts-error.png)
-
-## When will a remote Azure DevOps MCP Server be availble?
-
-We receive this question frequently. The good news is that work is currently underway. Development began in early January 2026. Once we can provide a reliable timeline, we will publish it on the public [Azure DevOps roadmap](https://learn.microsoft.com/en-us/azure/devops/release-notes/features-timeline).
+No. This is a local-only MCP server that runs on your machine and communicates via stdio transport.

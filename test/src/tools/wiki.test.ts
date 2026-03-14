@@ -38,7 +38,7 @@ describe("configureWikiTools", () => {
     };
     mockConnection = {
       getWikiApi: jest.fn().mockResolvedValue(mockWikiApi),
-      serverUrl: "https://dev.azure.com/testorg",
+      serverUrl: "https://tfs.example.com/DefaultCollection",
     };
     connectionProvider = jest.fn().mockResolvedValue(mockConnection);
   });
@@ -230,7 +230,6 @@ describe("configureWikiTools", () => {
         project: "proj2",
         top: 10,
         continuationToken: "token123",
-        pageViewsForDays: 7,
       };
       const result = await handler(params);
       const parsedResult = JSON.parse(result.content[0].text);
@@ -239,7 +238,6 @@ describe("configureWikiTools", () => {
         {
           top: 10,
           continuationToken: "token123",
-          pageViewsForDays: 7,
         },
         "proj2",
         "wiki2"
@@ -265,7 +263,6 @@ describe("configureWikiTools", () => {
         {
           top: 20,
           continuationToken: undefined,
-          pageViewsForDays: undefined,
         },
         "proj1",
         "wiki1"
@@ -374,10 +371,10 @@ describe("configureWikiTools", () => {
       const result = await handler(params);
 
       expect(mockFetch).toHaveBeenCalledWith(
-        "https://dev.azure.com/testorg/proj1/_apis/wiki/wikis/wiki1/pages?path=%2FHome&api-version=7.2-preview.1",
+        "https://tfs.example.com/DefaultCollection/proj1/_apis/wiki/wikis/wiki1/pages?path=%2FHome&api-version=7.1",
         expect.objectContaining({
           headers: expect.objectContaining({
-            "Authorization": "Bearer test-token",
+            "Authorization": "Basic " + Buffer.from(":test-token").toString("base64"),
             "User-Agent": "Jest",
           }),
         })
@@ -627,7 +624,7 @@ describe("configureWikiTools", () => {
       };
       mockWikiApi.getPageText.mockResolvedValue(mockStream as unknown);
 
-      const url = "https://dev.azure.com/org/project/_wiki/wikis/myWiki?wikiVersion=GBmain&pagePath=%2FDocs%2FIntro";
+      const url = "https://tfs.example.com/DefaultCollection/project/_wiki/wikis/myWiki?wikiVersion=GBmain&pagePath=%2FDocs%2FIntro";
       const result = await handler({ url });
 
       expect(mockWikiApi.getPageText).toHaveBeenCalledWith("project", "myWiki", "/Docs/Intro", undefined, undefined, true);
@@ -659,7 +656,7 @@ describe("configureWikiTools", () => {
         json: jest.fn().mockResolvedValue({ content: "# Page Title\nBody" }),
       });
 
-      const url = "https://dev.azure.com/org/project/_wiki/wikis/myWiki/123/Page-Title";
+      const url = "https://tfs.example.com/DefaultCollection/project/_wiki/wikis/myWiki/123/Page-Title";
       const result = await handler({ url });
 
       // Current implementation may fallback to root path stream retrieval
@@ -692,7 +689,7 @@ describe("configureWikiTools", () => {
       };
       mockWikiApi.getPageText.mockResolvedValue(mockStream as unknown);
 
-      const url = "https://dev.azure.com/org/project/_wiki/wikis/myWiki/999/Some-Page";
+      const url = "https://tfs.example.com/DefaultCollection/project/_wiki/wikis/myWiki/999/Some-Page";
       const result = await handler({ url });
 
       // Implementation currently falls back to root path if path not resolved prior to fallback
@@ -705,7 +702,7 @@ describe("configureWikiTools", () => {
       const call = (server.tool as jest.Mock).mock.calls.find(([toolName]) => toolName === "wiki_get_page_content");
       if (!call) throw new Error("wiki_get_page_content tool not registered");
       const [, , , handler] = call;
-      const result = await handler({ url: "https://dev.azure.com/org/project/_wiki/wikis/wiki1?pagePath=%2FHome", wikiIdentifier: "wiki1", project: "project" });
+      const result = await handler({ url: "https://tfs.example.com/DefaultCollection/project/_wiki/wikis/wiki1?pagePath=%2FHome", wikiIdentifier: "wiki1", project: "project" });
       expect(result.isError).toBe(true);
       expect(result.content[0].text).toContain("Provide either 'url' OR 'wikiIdentifier'");
     });
@@ -726,7 +723,7 @@ describe("configureWikiTools", () => {
       if (!call) throw new Error("wiki_get_page_content tool not registered");
       const [, , , handler] = call;
 
-      const result = await handler({ url: "https://dev.azure.com/org/project/notwiki/wikis/wiki1?pagePath=%2FHome" });
+      const result = await handler({ url: "https://tfs.example.com/DefaultCollection/project/notwiki/wikis/wiki1?pagePath=%2FHome" });
       expect(result.isError).toBe(true);
       expect(result.content[0].text).toContain("Error fetching wiki page content: URL does not match expected wiki pattern");
     });
@@ -757,7 +754,7 @@ describe("configureWikiTools", () => {
         status: 404,
       });
 
-      const url = "https://dev.azure.com/org/project/_wiki/wikis/myWiki/999/NonExistent-Page";
+      const url = "https://tfs.example.com/DefaultCollection/project/_wiki/wikis/myWiki/999/NonExistent-Page";
       const result = await handler({ url });
 
       expect(result.isError).toBe(true);
@@ -770,7 +767,7 @@ describe("configureWikiTools", () => {
       if (!call) throw new Error("wiki_get_page_content tool not registered");
       const [, , , handler] = call;
 
-      const url = "https://dev.azure.com/org//_wiki/wikis/?pagePath=%2FHome";
+      const url = "https://tfs.example.com/DefaultCollection//_wiki/wikis/?pagePath=%2FHome";
       const result = await handler({ url });
 
       expect(result.isError).toBe(true);
@@ -793,7 +790,7 @@ describe("configureWikiTools", () => {
       };
       mockWikiApi.getPageText.mockResolvedValue(mockStream as unknown);
 
-      const url = "https://dev.azure.com/org/project/_wiki/wikis/myWiki/not-a-number/Some-Page";
+      const url = "https://tfs.example.com/DefaultCollection/project/_wiki/wikis/myWiki/not-a-number/Some-Page";
       const result = await handler({ url });
 
       expect(mockWikiApi.getPageText).toHaveBeenCalledWith("project", "myWiki", "/", undefined, undefined, true);
@@ -838,7 +835,7 @@ describe("configureWikiTools", () => {
         status: 404,
       });
 
-      const url = "https://dev.azure.com//_wiki/wikis//123/Page";
+      const url = "https://tfs.example.com/_wiki/wikis//123/Page";
       const result = await handler({ url });
 
       expect(result.isError).toBe(true);
@@ -860,7 +857,7 @@ describe("configureWikiTools", () => {
 
       mockConnection = {
         getWikiApi: jest.fn().mockResolvedValue(mockWikiApi),
-        serverUrl: "https://dev.azure.com/testorg",
+        serverUrl: "https://tfs.example.com/DefaultCollection",
       };
       connectionProvider = jest.fn().mockResolvedValue(mockConnection);
     });
@@ -879,8 +876,8 @@ describe("configureWikiTools", () => {
         path: "/Home",
         id: 123,
         content: "# Welcome\nThis is the home page.",
-        url: "https://dev.azure.com/testorg/proj1/_apis/wiki/wikis/wiki1/pages/%2FHome",
-        remoteUrl: "https://dev.azure.com/testorg/proj1/_wiki/wikis/wiki1?pagePath=%2FHome",
+        url: "https://tfs.example.com/DefaultCollection/proj1/_apis/wiki/wikis/wiki1/pages/%2FHome",
+        remoteUrl: "https://tfs.example.com/DefaultCollection/proj1/_wiki/wikis/wiki1?pagePath=%2FHome",
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -899,11 +896,11 @@ describe("configureWikiTools", () => {
       const result = await handler(params);
 
       expect(mockFetch).toHaveBeenCalledWith(
-        "https://dev.azure.com/testorg/proj1/_apis/wiki/wikis/wiki1/pages?path=%2FHome&versionDescriptor.versionType=branch&versionDescriptor.version=wikiMaster&api-version=7.1",
+        "https://tfs.example.com/DefaultCollection/proj1/_apis/wiki/wikis/wiki1/pages?path=%2FHome&versionDescriptor.versionType=branch&versionDescriptor.version=wikiMaster&api-version=7.1",
         {
           method: "PUT",
           headers: {
-            "Authorization": "Bearer test-token",
+            "Authorization": "Basic " + Buffer.from(":test-token").toString("base64"),
             "Content-Type": "application/json",
             "User-Agent": "Jest",
           },
@@ -1185,7 +1182,7 @@ describe("configureWikiTools", () => {
       expect(mockFetch).toHaveBeenNthCalledWith(2, expect.stringContaining("pages?path="), {
         method: "PUT",
         headers: {
-          "Authorization": "Bearer test-token",
+          "Authorization": "Basic " + Buffer.from(":test-token").toString("base64"),
           "Content-Type": "application/json",
           "If-Match": 'W/"provided-etag"',
           "User-Agent": "Jest",
@@ -1325,7 +1322,7 @@ describe("configureWikiTools", () => {
       const result = await handler(params);
 
       expect(mockFetch).toHaveBeenCalledWith(
-        "https://dev.azure.com/testorg/proj1/_apis/wiki/wikis/wiki1/pages?path=%2FHome&versionDescriptor.versionType=branch&versionDescriptor.version=wikiMaster&api-version=7.1",
+        "https://tfs.example.com/DefaultCollection/proj1/_apis/wiki/wikis/wiki1/pages?path=%2FHome&versionDescriptor.versionType=branch&versionDescriptor.version=wikiMaster&api-version=7.1",
         expect.any(Object)
       );
       expect(result.content[0].text).toContain("Successfully created wiki page at path: /Home");
@@ -1358,7 +1355,7 @@ describe("configureWikiTools", () => {
       const result = await handler(params);
 
       expect(mockFetch).toHaveBeenCalledWith(
-        "https://dev.azure.com/testorg//_apis/wiki/wikis/wiki1/pages?path=%2FHome&versionDescriptor.versionType=branch&versionDescriptor.version=wikiMaster&api-version=7.1",
+        "https://tfs.example.com/DefaultCollection//_apis/wiki/wikis/wiki1/pages?path=%2FHome&versionDescriptor.versionType=branch&versionDescriptor.version=wikiMaster&api-version=7.1",
         expect.any(Object)
       );
       expect(result.content[0].text).toContain("Successfully created wiki page at path: /Home");
@@ -1425,11 +1422,11 @@ describe("configureWikiTools", () => {
       const result = await handler(params);
 
       expect(mockFetch).toHaveBeenCalledWith(
-        "https://dev.azure.com/testorg/proj1/_apis/wiki/wikis/wiki1/pages?path=%2FHome&versionDescriptor.versionType=branch&versionDescriptor.version=main&api-version=7.1",
+        "https://tfs.example.com/DefaultCollection/proj1/_apis/wiki/wikis/wiki1/pages?path=%2FHome&versionDescriptor.versionType=branch&versionDescriptor.version=main&api-version=7.1",
         {
           method: "PUT",
           headers: {
-            "Authorization": "Bearer test-token",
+            "Authorization": "Basic " + Buffer.from(":test-token").toString("base64"),
             "Content-Type": "application/json",
             "User-Agent": "Jest",
           },

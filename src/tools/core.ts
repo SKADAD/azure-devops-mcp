@@ -137,11 +137,11 @@ function configureCoreTools(server: McpServer, tokenProvider: () => Promise<stri
       try {
         const identities = await searchIdentities(searchFilter, tokenProvider, connectionProvider, userAgentProvider);
 
-        if (!identities || identities.value?.length === 0) {
+        if (!identities?.value || identities.value.length === 0) {
           return { content: [{ type: "text", text: "No identities found" }], isError: true };
         }
 
-        const identitiesTrimmed = identities.value?.map((identity: IdentityBase) => {
+        const identitiesTrimmed = identities.value.map((identity: IdentityBase) => {
           return {
             id: identity.id,
             displayName: identity.providerDisplayName,

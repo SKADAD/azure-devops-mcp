@@ -34,7 +34,7 @@ describe("configurePipelineTools", () => {
     mockConnection = {
       getBuildApi: jest.fn(),
       getPipelinesApi: jest.fn(),
-      serverUrl: "https://dev.azure.com/test-org",
+      serverUrl: "https://tfs.example.com/DefaultCollection",
     };
     connectionProvider = jest.fn().mockResolvedValue(mockConnection);
     (global.fetch as jest.MockedFunction<typeof fetch>).mockClear();
@@ -74,11 +74,11 @@ describe("configurePipelineTools", () => {
 
       const result = await handler(params);
 
-      expect(global.fetch).toHaveBeenCalledWith(`https://dev.azure.com/test-org/test-project/_apis/build/builds/123/stages/Build?api-version=${apiVersion}`, {
+      expect(global.fetch).toHaveBeenCalledWith(`https://tfs.example.com/DefaultCollection/test-project/_apis/build/builds/123/stages/Build?api-version=${apiVersion}`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": "Bearer mock-token",
+          "Authorization": "Basic " + Buffer.from(":mock-token").toString("base64"),
           "User-Agent": "Jest",
         },
         body: JSON.stringify({
@@ -115,13 +115,15 @@ describe("configurePipelineTools", () => {
         forceRetryAllJobs: false,
       };
 
-      await expect(handler(params)).rejects.toThrow("Failed to update build stage: 404 Build stage not found");
+      const result = await handler(params);
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain("Failed to update build stage: 404 Build stage not found");
 
-      expect(global.fetch).toHaveBeenCalledWith(`https://dev.azure.com/test-org/test-project/_apis/build/builds/999/stages/NonExistentStage?api-version=${apiVersion}`, {
+      expect(global.fetch).toHaveBeenCalledWith(`https://tfs.example.com/DefaultCollection/test-project/_apis/build/builds/999/stages/NonExistentStage?api-version=${apiVersion}`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": "Bearer mock-token",
+          "Authorization": "Basic " + Buffer.from(":mock-token").toString("base64"),
           "User-Agent": "Jest",
         },
         body: JSON.stringify({
@@ -152,13 +154,15 @@ describe("configurePipelineTools", () => {
         forceRetryAllJobs: false,
       };
 
-      await expect(handler(params)).rejects.toThrow("Network connection failed");
+      const result = await handler(params);
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain("Network connection failed");
 
-      expect(global.fetch).toHaveBeenCalledWith(`https://dev.azure.com/test-org/test-project/_apis/build/builds/123/stages/Build?api-version=${apiVersion}`, {
+      expect(global.fetch).toHaveBeenCalledWith(`https://tfs.example.com/DefaultCollection/test-project/_apis/build/builds/123/stages/Build?api-version=${apiVersion}`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": "Bearer mock-token",
+          "Authorization": "Basic " + Buffer.from(":mock-token").toString("base64"),
           "User-Agent": "Jest",
         },
         body: JSON.stringify({
@@ -186,7 +190,9 @@ describe("configurePipelineTools", () => {
         forceRetryAllJobs: false,
       };
 
-      await expect(handler(params)).rejects.toThrow("Failed to get access token");
+      const result = await handler(params);
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain("Failed to get access token");
 
       // Should not call fetch if token provider fails
       expect(global.fetch).not.toHaveBeenCalled();
@@ -298,7 +304,9 @@ describe("configurePipelineTools", () => {
 
       const params = { project: "test-project" };
 
-      await expect(handler(params)).rejects.toThrow("API Error");
+      const result = await handler(params);
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain("API Error");
     });
   });
 
@@ -353,7 +361,9 @@ describe("configurePipelineTools", () => {
         definitionId: 999,
       };
 
-      await expect(handler(params)).rejects.toThrow("Definition not found");
+      const result = await handler(params);
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain("Definition not found");
     });
   });
 
@@ -430,7 +440,9 @@ describe("configurePipelineTools", () => {
 
       const params = { project: "nonexistent-project" };
 
-      await expect(handler(params)).rejects.toThrow("Project not found");
+      const result = await handler(params);
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain("Project not found");
     });
   });
 
@@ -485,7 +497,9 @@ describe("configurePipelineTools", () => {
         buildId: 999,
       };
 
-      await expect(handler(params)).rejects.toThrow("Build not found");
+      const result = await handler(params);
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain("Build not found");
     });
   });
 
@@ -532,7 +546,9 @@ describe("configurePipelineTools", () => {
         logId: 999,
       };
 
-      await expect(handler(params)).rejects.toThrow("Log not found");
+      const result = await handler(params);
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain("Log not found");
     });
   });
 
@@ -611,7 +627,9 @@ describe("configurePipelineTools", () => {
         buildId: 123,
       };
 
-      await expect(handler(params)).rejects.toThrow("Changes not available");
+      const result = await handler(params);
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain("Changes not available");
     });
   });
 
@@ -656,7 +674,9 @@ describe("configurePipelineTools", () => {
         runId: 999,
       };
 
-      await expect(handler(params)).rejects.toThrow("Run not found");
+      const result = await handler(params);
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain("Run not found");
     });
   });
 
@@ -704,65 +724,6 @@ describe("configurePipelineTools", () => {
       expect(result.content[0].text).toBe(JSON.stringify({ id: 100, name: "Pipeline Definition Name" }, null, 2));
     });
 
-    it("should create a YAML pipeline for GitHub and return created pipeline", async () => {
-      configurePipelineTools(server, tokenProvider, connectionProvider, userAgentProvider);
-      const call = (server.tool as jest.Mock).mock.calls.find(([toolName]) => toolName === "pipelines_create_pipeline");
-      if (!call) throw new Error("pipelines_create_pipeline tool not registered");
-      const [, , , handler] = call;
-
-      const mockPipelinesApi = {
-        createPipeline: jest.fn().mockResolvedValue({ id: 200, name: "GH Pipeline" }),
-      };
-      mockConnection.getPipelinesApi.mockResolvedValue(mockPipelinesApi);
-
-      const params = {
-        project: "ProjectName",
-        name: "GH Pipeline",
-        folder: "\\",
-        yamlPath: "pipeline-definition.yml",
-        repositoryType: "GitHub" as const,
-        repositoryName: "RepositoryName",
-        repositoryConnectionId: "conn-id-123",
-      };
-
-      const result = await handler(params);
-
-      expect(mockPipelinesApi.createPipeline).toHaveBeenCalledWith(
-        expect.objectContaining({
-          configuration: expect.objectContaining({
-            repository: expect.objectContaining({
-              type: "GitHub",
-              fullname: "RepositoryName",
-              connection: {
-                id: "conn-id-123",
-              },
-            }),
-          }),
-        }),
-        "ProjectName"
-      );
-
-      expect(result.content[0].text).toBe(JSON.stringify({ id: 200, name: "GH Pipeline" }, null, 2));
-    });
-
-    it("should require repositoryConnectionId for GitHub repositories", async () => {
-      configurePipelineTools(server, tokenProvider, connectionProvider, userAgentProvider);
-      const call = (server.tool as jest.Mock).mock.calls.find(([toolName]) => toolName === "pipelines_create_pipeline");
-      if (!call) throw new Error("pipelines_create_pipeline tool not registered");
-      const [, , , handler] = call;
-
-      const params = {
-        project: "ProjectName",
-        name: "Pipeline Definition Name",
-        folder: "\\",
-        yamlPath: "pipeline-definition.yml",
-        repositoryType: "GitHub" as const,
-        repositoryName: "RepositoryName",
-      };
-
-      await expect(handler(params)).rejects.toThrow("Parameter 'repositoryConnectionId' is required for GitHub repositories.");
-    });
-
     it("should propagate API errors from createPipeline", async () => {
       configurePipelineTools(server, tokenProvider, connectionProvider, userAgentProvider);
       const call = (server.tool as jest.Mock).mock.calls.find(([toolName]) => toolName === "pipelines_create_pipeline");
@@ -784,7 +745,9 @@ describe("configurePipelineTools", () => {
         repositoryId: "46DEE968-EAE5-41AA-97B1-E8B71DC287C2",
       };
 
-      await expect(handler(params)).rejects.toThrow("API failure");
+      const result = await handler(params);
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain("API failure");
     });
   });
 
@@ -827,7 +790,9 @@ describe("configurePipelineTools", () => {
         pipelineId: 999,
       };
 
-      await expect(handler(params)).rejects.toThrow("Pipeline not found");
+      const result = await handler(params);
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain("Pipeline not found");
     });
   });
 
@@ -922,10 +887,12 @@ describe("configurePipelineTools", () => {
         yamlOverride: "some yaml",
       };
 
-      await expect(handler(params)).rejects.toThrow("Parameter 'yamlOverride' can only be specified together with parameter 'previewRun'.");
+      const result = await handler(params);
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain("Parameter 'yamlOverride' can only be specified together with parameter 'previewRun'.");
     });
 
-    it("should handle missing build ID from pipeline run", async () => {
+    it("should return empty result when pipeline run returns no build ID", async () => {
       configurePipelineTools(server, tokenProvider, connectionProvider, userAgentProvider);
       const call = (server.tool as jest.Mock).mock.calls.find(([toolName]) => toolName === "pipelines_run_pipeline");
       if (!call) fail("Tool not found");
@@ -941,7 +908,9 @@ describe("configurePipelineTools", () => {
         pipelineId: 123,
       };
 
-      await expect(handler(params)).rejects.toThrow("Failed to get build ID from pipeline run");
+      const result = await handler(params);
+      expect(result.isError).toBeUndefined();
+      expect(result.content[0].text).toBe(JSON.stringify({}, null, 2));
     });
 
     it("should handle API errors for pipelines_run_pipeline", async () => {
@@ -960,7 +929,9 @@ describe("configurePipelineTools", () => {
         pipelineId: 123,
       };
 
-      await expect(handler(params)).rejects.toThrow("API Error");
+      const result = await handler(params);
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain("API Error");
     });
   });
 
@@ -1010,7 +981,9 @@ describe("configurePipelineTools", () => {
       const [, , , handler] = call;
 
       const params = { project: "test-project", buildId: 12345 };
-      await expect(handler(params)).rejects.toThrow("Build not found");
+      const result = await handler(params);
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain("Build not found");
     });
   });
 
@@ -1113,7 +1086,9 @@ describe("configurePipelineTools", () => {
         destinationPath: "D:\\temp\\artifacts",
       };
 
-      await expect(handler(params)).rejects.toThrow("Network error");
+      const result = await handler(params);
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain("Network error");
     });
 
     it("should return artifact as base64 binary when destinationPath is not provided", async () => {

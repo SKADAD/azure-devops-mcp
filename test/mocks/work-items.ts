@@ -9,7 +9,7 @@ export const _mockWorkItems = {
         "System.WorkItemType": "Product Backlog Item",
         "System.Title": "Customer can sign in using their Microsoft Account",
       },
-      url: "https://dev.azure.com/fabrikam/_apis/wit/workItems/297",
+      url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/297",
     },
     {
       id: 299,
@@ -20,7 +20,7 @@ export const _mockWorkItems = {
         "System.Title": "JavaScript implementation for Microsoft Account",
         "Microsoft.VSTS.Scheduling.RemainingWork": 4,
       },
-      url: "https://dev.azure.com/fabrikam/_apis/wit/workItems/299",
+      url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/299",
     },
     {
       id: 301,
@@ -31,7 +31,7 @@ export const _mockWorkItems = {
         "System.Title": "Unit Testing for MSA login",
         "Microsoft.VSTS.Scheduling.RemainingWork": 3,
       },
-      url: "https://dev.azure.com/fabrikam/_apis/wit/workItems/300",
+      url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/300",
     },
   ],
 };
@@ -48,7 +48,7 @@ export const _mockBacklogs = {
         {
           referenceName: "System.Title",
           name: "Title",
-          url: "https://dev.azure.com/fabrikam/_apis/wit/fields/System.Title",
+          url: "https://tfs.example.com/DefaultCollection/_apis/wit/fields/System.Title",
         },
       ],
       columnFields: [
@@ -56,7 +56,7 @@ export const _mockBacklogs = {
           columnFieldReference: {
             referenceName: "System.WorkItemType",
             name: "Work Item Type",
-            url: "https://dev.azure.com/fabrikam/_apis/wit/fields/System.WorkItemType",
+            url: "https://tfs.example.com/DefaultCollection/_apis/wit/fields/System.WorkItemType",
           },
           width: 100,
         },
@@ -64,7 +64,7 @@ export const _mockBacklogs = {
           columnFieldReference: {
             referenceName: "System.Title",
             name: "Title",
-            url: "https://dev.azure.com/fabrikam/_apis/wit/fields/System.Title",
+            url: "https://tfs.example.com/DefaultCollection/_apis/wit/fields/System.Title",
           },
           width: 400,
         },
@@ -72,7 +72,7 @@ export const _mockBacklogs = {
           columnFieldReference: {
             referenceName: "System.State",
             name: "State",
-            url: "https://dev.azure.com/fabrikam/_apis/wit/fields/System.State",
+            url: "https://tfs.example.com/DefaultCollection/_apis/wit/fields/System.State",
           },
           width: 100,
         },
@@ -80,7 +80,7 @@ export const _mockBacklogs = {
           columnFieldReference: {
             referenceName: "Microsoft.VSTS.Scheduling.Effort",
             name: "Effort",
-            url: "https://dev.azure.com/fabrikam/_apis/wit/fields/Microsoft.VSTS.Scheduling.Effort",
+            url: "https://tfs.example.com/DefaultCollection/_apis/wit/fields/Microsoft.VSTS.Scheduling.Effort",
           },
           width: 50,
         },
@@ -88,7 +88,7 @@ export const _mockBacklogs = {
           columnFieldReference: {
             referenceName: "System.Tags",
             name: "Tags",
-            url: "https://dev.azure.com/fabrikam/_apis/wit/fields/System.Tags",
+            url: "https://tfs.example.com/DefaultCollection/_apis/wit/fields/System.Tags",
           },
           width: 200,
         },
@@ -96,12 +96,12 @@ export const _mockBacklogs = {
       workItemTypes: [
         {
           name: "Epic",
-          url: "https://dev.azure.com/fabrikam/Fabrikam-Fiber/_apis/wit/workItemTypes/Epic",
+          url: "https://tfs.example.com/DefaultCollection/Fabrikam-Fiber/_apis/wit/workItemTypes/Epic",
         },
       ],
       defaultWorkItemType: {
         name: "Epic",
-        url: "https://dev.azure.com/fabrikam/Fabrikam-Fiber/_apis/wit/workItemTypes/Epic",
+        url: "https://tfs.example.com/DefaultCollection/Fabrikam-Fiber/_apis/wit/workItemTypes/Epic",
       },
       color: "FF7B00",
       isHidden: false,
@@ -116,7 +116,7 @@ export const _mockBacklogs = {
         {
           referenceName: "System.Title",
           name: "Title",
-          url: "https://dev.azure.com/fabrikam/_apis/wit/fields/System.Title",
+          url: "https://tfs.example.com/DefaultCollection/_apis/wit/fields/System.Title",
         },
       ],
       columnFields: [
@@ -124,7 +124,7 @@ export const _mockBacklogs = {
           columnFieldReference: {
             referenceName: "System.WorkItemType",
             name: "Work Item Type",
-            url: "https://dev.azure.com/fabrikam/_apis/wit/fields/System.WorkItemType",
+            url: "https://tfs.example.com/DefaultCollection/_apis/wit/fields/System.WorkItemType",
           },
           width: 100,
         },
@@ -132,7 +132,7 @@ export const _mockBacklogs = {
           columnFieldReference: {
             referenceName: "System.Title",
             name: "Title",
-            url: "https://dev.azure.com/fabrikam/_apis/wit/fields/System.Title",
+            url: "https://tfs.example.com/DefaultCollection/_apis/wit/fields/System.Title",
           },
           width: 400,
         },
@@ -140,7 +140,7 @@ export const _mockBacklogs = {
           columnFieldReference: {
             referenceName: "System.State",
             name: "State",
-            url: "https://dev.azure.com/fabrikam/_apis/wit/fields/System.State",
+            url: "https://tfs.example.com/DefaultCollection/_apis/wit/fields/System.State",
           },
           width: 100,
         },
@@ -148,7 +148,7 @@ export const _mockBacklogs = {
           columnFieldReference: {
             referenceName: "System.Tags",
             name: "Tags",
-            url: "https://dev.azure.com/fabrikam/_apis/wit/fields/System.Tags",
+            url: "https://tfs.example.com/DefaultCollection/_apis/wit/fields/System.Tags",
           },
           width: 200,
         },
@@ -156,12 +156,12 @@ export const _mockBacklogs = {
       workItemTypes: [
         {
           name: "Feature",
-          url: "https://dev.azure.com/fabrikam/Fabrikam-Fiber/_apis/wit/workItemTypes/Feature",
+          url: "https://tfs.example.com/DefaultCollection/Fabrikam-Fiber/_apis/wit/workItemTypes/Feature",
         },
       ],
       defaultWorkItemType: {
         name: "Feature",
-        url: "https://dev.azure.com/fabrikam/Fabrikam-Fiber/_apis/wit/workItemTypes/Feature",
+        url: "https://tfs.example.com/DefaultCollection/Fabrikam-Fiber/_apis/wit/workItemTypes/Feature",
       },
       color: "773B93",
       isHidden: false,
@@ -183,29 +183,29 @@ export const _mockWorkItem = {
     "System.CreatedDate": "2017-10-06T01:04:51.57Z",
     "System.CreatedBy": {
       displayName: "Jamal Hartnett",
-      url: "https://vssps.dev.azure.com/fabrikam/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+      url: "https://tfs.example.com/DefaultCollection/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
       _links: {
         avatar: {
-          href: "https://dev.azure.com/mseng/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
+          href: "https://tfs.example.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
         },
       },
       id: "d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
       uniqueName: "fabrikamfiber4@hotmail.com",
-      imageUrl: "https://dev.azure.com/fabrikam/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+      imageUrl: "https://tfs.example.com/DefaultCollection/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
       descriptor: "aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
     },
     "System.ChangedDate": "2017-10-06T01:04:51.57Z",
     "System.ChangedBy": {
       displayName: "Jamal Hartnett",
-      url: "https://vssps.dev.azure.com/fabrikam/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+      url: "https://tfs.example.com/DefaultCollection/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
       _links: {
         avatar: {
-          href: "https://dev.azure.com/mseng/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
+          href: "https://tfs.example.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
         },
       },
       id: "d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
       uniqueName: "fabrikamfiber4@hotmail.com",
-      imageUrl: "https://dev.azure.com/fabrikam/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+      imageUrl: "https://tfs.example.com/DefaultCollection/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
       descriptor: "aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
     },
     "System.Title": "Sample task",
@@ -214,28 +214,28 @@ export const _mockWorkItem = {
   },
   _links: {
     self: {
-      href: "https://dev.azure.com/fabrikam/_apis/wit/workItems/131489",
+      href: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/131489",
     },
     workItemUpdates: {
-      href: "https://dev.azure.com/fabrikam/_apis/wit/workItems/131489/updates",
+      href: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/131489/updates",
     },
     workItemRevisions: {
-      href: "https://dev.azure.com/fabrikam/_apis/wit/workItems/131489/revisions",
+      href: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/131489/revisions",
     },
     workItemHistory: {
-      href: "https://dev.azure.com/fabrikam/_apis/wit/workItems/131489/history",
+      href: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/131489/history",
     },
     html: {
-      href: "https://dev.azure.com/fabrikam/web/wi.aspx?pcguid=20cda608-32f0-4e6e-9b7c-8def7b38d15a&id=131489",
+      href: "https://tfs.example.com/DefaultCollection/web/wi.aspx?pcguid=20cda608-32f0-4e6e-9b7c-8def7b38d15a&id=131489",
     },
     workItemType: {
-      href: "https://dev.azure.com/fabrikam/aaee31d9-14cf-48b9-a92b-3f1446c13f80/_apis/wit/workItemTypes/Task",
+      href: "https://tfs.example.com/DefaultCollection/aaee31d9-14cf-48b9-a92b-3f1446c13f80/_apis/wit/workItemTypes/Task",
     },
     fields: {
-      href: "https://dev.azure.com/fabrikam/_apis/wit/fields",
+      href: "https://tfs.example.com/DefaultCollection/_apis/wit/fields",
     },
   },
-  url: "https://dev.azure.com/fabrikam/_apis/wit/workItems/131489",
+  url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/131489",
 };
 
 export const _mockWorkItemComment = {
@@ -245,34 +245,34 @@ export const _mockWorkItemComment = {
   text: "Moving to the right area path",
   createdBy: {
     displayName: "Jamal Hartnett",
-    url: "https://vssps.dev.azure.com/fabrikam/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+    url: "https://tfs.example.com/DefaultCollection/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
     _links: {
       avatar: {
-        href: "https://dev.azure.com/mseng/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
+        href: "https://tfs.example.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
       },
     },
     id: "d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
     uniqueName: "fabrikamfiber4@hotmail.com",
-    imageUrl: "https://dev.azure.com/fabrikam/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+    imageUrl: "https://tfs.example.com/DefaultCollection/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
     descriptor: "aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
   },
   createdDate: "2019-01-16T03:03:28.97Z",
   modifiedBy: {
     displayName: "Jamal Hartnett",
-    url: "https://vssps.dev.azure.com/fabrikam/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+    url: "https://tfs.example.com/DefaultCollection/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
     _links: {
       avatar: {
-        href: "https://dev.azure.com/mseng/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
+        href: "https://tfs.example.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
       },
     },
     id: "d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
     uniqueName: "fabrikamfiber4@hotmail.com",
-    imageUrl: "https://dev.azure.com/fabrikam/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+    imageUrl: "https://tfs.example.com/DefaultCollection/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
     descriptor: "aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
   },
   modifiedDate: "2019-01-16T03:03:28.97Z",
   isDeleted: false,
-  url: "https://dev.azure.com/fabrikam/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/workItems/299/comments/50",
+  url: "https://tfs.example.com/DefaultCollection/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/workItems/299/comments/50",
 };
 
 export const _mockWorkItemComments = {
@@ -286,34 +286,34 @@ export const _mockWorkItemComments = {
       text: "Johnnie is going to take this work over.",
       createdBy: {
         displayName: "Jamal Hartnett",
-        url: "https://vssps.dev.azure.com/fabrikam/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+        url: "https://tfs.example.com/DefaultCollection/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
         _links: {
           avatar: {
-            href: "https://dev.azure.com/mseng/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
+            href: "https://tfs.example.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
           },
         },
         id: "d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
         uniqueName: "fabrikamfiber4@hotmail.com",
-        imageUrl: "https://dev.azure.com/fabrikam/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+        imageUrl: "https://tfs.example.com/DefaultCollection/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
         descriptor: "aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
       },
       createdDate: "2019-01-21T20:12:14.683Z",
       modifiedBy: {
         displayName: "Jamal Hartnett",
-        url: "https://vssps.dev.azure.com/fabrikam/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+        url: "https://tfs.example.com/DefaultCollection/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
         _links: {
           avatar: {
-            href: "https://dev.azure.com/mseng/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
+            href: "https://tfs.example.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
           },
         },
         id: "d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
         uniqueName: "fabrikamfiber4@hotmail.com",
-        imageUrl: "https://dev.azure.com/fabrikam/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+        imageUrl: "https://tfs.example.com/DefaultCollection/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
         descriptor: "aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
       },
       modifiedDate: "2019-01-21T20:12:14.683Z",
       isDeleted: false,
-      url: "https://dev.azure.com/fabrikam/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/workItems/299/comments/45",
+      url: "https://tfs.example.com/DefaultCollection/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/workItems/299/comments/45",
     },
     {
       workItemId: 299,
@@ -322,37 +322,37 @@ export const _mockWorkItemComments = {
       text: "Moving to the right area path",
       createdBy: {
         displayName: "Jamal Hartnett",
-        url: "https://vssps.dev.azure.com/fabrikam/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+        url: "https://tfs.example.com/DefaultCollection/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
         _links: {
           avatar: {
-            href: "https://dev.azure.com/mseng/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
+            href: "https://tfs.example.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
           },
         },
         id: "d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
         uniqueName: "fabrikamfiber4@hotmail.com",
-        imageUrl: "https://dev.azure.com/fabrikam/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+        imageUrl: "https://tfs.example.com/DefaultCollection/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
         descriptor: "aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
       },
       createdDate: "2019-01-20T23:26:33.383Z",
       modifiedBy: {
         displayName: "Jamal Hartnett",
-        url: "https://vssps.dev.azure.com/fabrikam/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+        url: "https://tfs.example.com/DefaultCollection/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
         _links: {
           avatar: {
-            href: "https://dev.azure.com/mseng/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
+            href: "https://tfs.example.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
           },
         },
         id: "d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
         uniqueName: "fabrikamfiber4@hotmail.com",
-        imageUrl: "https://dev.azure.com/fabrikam/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+        imageUrl: "https://tfs.example.com/DefaultCollection/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
         descriptor: "aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
       },
       modifiedDate: "2019-01-20T23:26:33.383Z",
       isDeleted: false,
-      url: "https://dev.azure.com/fabrikam/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/workItems/299/comments/44",
+      url: "https://tfs.example.com/DefaultCollection/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/workItems/299/comments/44",
     },
   ],
-  nextPage: "https://dev.azure.com/fabrikam/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/workItems/299/comments?continuationToken=DFkODYtNTYxYS03ZDdiLWJj&api-version=5.1-preview",
+  nextPage: "https://tfs.example.com/DefaultCollection/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/workItems/299/comments?continuationToken=DFkODYtNTYxYS03ZDdiLWJj&api-version=5.1-preview",
   continuationToken: "DFkODYtNTYxYS03ZDdiLWJj",
 };
 
@@ -363,28 +363,28 @@ export const _mockWorkItemsForIteration = {
       source: null,
       target: {
         id: 1,
-        url: "https://dev.azure.com/fabrikam/_apis/wit/workItems/1",
+        url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/1",
       },
     },
     {
       rel: "System.LinkTypes.Hierarchy-Forward",
       source: {
         id: 1,
-        url: "https://dev.azure.com/fabrikam/_apis/wit/workItems/1",
+        url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/1",
       },
       target: {
         id: 3,
-        url: "https://dev.azure.com/fabrikam/_apis/wit/workItems/3",
+        url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/3",
       },
     },
   ],
-  url: "https://dev.azure.com/fabrikam/Fabrikam-Fiber/_apis/work/teamsettings/iterations/a589a806-bf11-4d4f-a031-c19813331553/workitems",
+  url: "https://tfs.example.com/DefaultCollection/Fabrikam-Fiber/_apis/work/teamsettings/iterations/a589a806-bf11-4d4f-a031-c19813331553/workitems",
   _links: {
     self: {
-      href: "https://dev.azure.com/fabrikam/Fabrikam-Fiber/_apis/work/teamsettings/iterations/a589a806-bf11-4d4f-a031-c19813331553/workitems",
+      href: "https://tfs.example.com/DefaultCollection/Fabrikam-Fiber/_apis/work/teamsettings/iterations/a589a806-bf11-4d4f-a031-c19813331553/workitems",
     },
     iteration: {
-      href: "https://dev.azure.com/fabrikam/Fabrikam-Fiber/_apis/work/teamsettings/iterations/a589a806-bf11-4d4f-a031-c19813331553",
+      href: "https://tfs.example.com/DefaultCollection/Fabrikam-Fiber/_apis/work/teamsettings/iterations/a589a806-bf11-4d4f-a031-c19813331553",
     },
   },
 };
@@ -396,7 +396,7 @@ export const _mockWorkItemType = {
   color: "CC293D",
   icon: {
     id: "icon_insect",
-    url: "https://dev.azure.com/fabrikam/_apis/wit/workItemIcons/icon_insect?color=CC293D&v=2",
+    url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItemIcons/icon_insect?color=CC293D&v=2",
   },
   isDisabled: false,
   fields: [
@@ -405,25 +405,25 @@ export const _mockWorkItemType = {
       alwaysRequired: false,
       referenceName: "System.IterationPath",
       name: "Iteration Path",
-      url: "https://dev.azure.com/fabrikam/_apis/wit/fields",
+      url: "https://tfs.example.com/DefaultCollection/_apis/wit/fields",
     },
     {
       alwaysRequired: true,
       referenceName: "System.IterationId",
       name: "Iteration ID",
-      url: "https://dev.azure.com/fabrikam/_apis/wit/fields",
+      url: "https://tfs.example.com/DefaultCollection/_apis/wit/fields",
     },
     {
       alwaysRequired: false,
       referenceName: "System.ExternalLinkCount",
       name: "External Link Count",
-      url: "https://dev.azure.com/fabrikam/_apis/wit/fields",
+      url: "https://tfs.example.com/DefaultCollection/_apis/wit/fields",
     },
     {
       alwaysRequired: false,
       referenceName: "System.TeamProject",
       name: "Team Project",
-      url: "https://dev.azure.com/fabrikam/_apis/wit/fields",
+      url: "https://tfs.example.com/DefaultCollection/_apis/wit/fields",
     },
   ],
 };
@@ -434,43 +434,43 @@ export const _mockQuery = {
   path: "My Queries/Website/Active Bugs",
   createdBy: {
     displayName: "Jamal Hartnett",
-    url: "https://vssps.dev.azure.com/fabrikam/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+    url: "https://tfs.example.com/DefaultCollection/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
     _links: {
       avatar: {
-        href: "https://dev.azure.com/mseng/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
+        href: "https://tfs.example.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
       },
     },
     id: "d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
     uniqueName: "fabrikamfiber4@hotmail.com",
-    imageUrl: "https://dev.azure.com/fabrikam/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+    imageUrl: "https://tfs.example.com/DefaultCollection/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
     descriptor: "aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
   },
   createdDate: "2014-03-18T17:18:36.06Z",
   lastModifiedBy: {
     displayName: "Jamal Hartnett",
-    url: "https://vssps.dev.azure.com/fabrikam/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+    url: "https://tfs.example.com/DefaultCollection/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
     _links: {
       avatar: {
-        href: "https://dev.azure.com/mseng/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
+        href: "https://tfs.example.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
       },
     },
     id: "d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
     uniqueName: "fabrikamfiber4@hotmail.com",
-    imageUrl: "https://dev.azure.com/fabrikam/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+    imageUrl: "https://tfs.example.com/DefaultCollection/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
     descriptor: "aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
   },
   lastModifiedDate: "2014-03-18T17:18:36.06Z",
   lastExecutedBy: {
     displayName: "Jamal Hartnett",
-    url: "https://vssps.dev.azure.com/fabrikam/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+    url: "https://tfs.example.com/DefaultCollection/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
     _links: {
       avatar: {
-        href: "https://dev.azure.com/mseng/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
+        href: "https://tfs.example.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
       },
     },
     id: "d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
     uniqueName: "fabrikamfiber4@hotmail.com",
-    imageUrl: "https://dev.azure.com/fabrikam/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+    imageUrl: "https://tfs.example.com/DefaultCollection/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
     descriptor: "aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
   },
   lastExecutedDate: "2014-03-18T17:19:36.06Z",
@@ -478,19 +478,19 @@ export const _mockQuery = {
   isPublic: false,
   _links: {
     self: {
-      href: "https://dev.azure.com/fabrikam/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/queries/342f0f44-4069-46b1-a940-3d0468979ceb",
+      href: "https://tfs.example.com/DefaultCollection/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/queries/342f0f44-4069-46b1-a940-3d0468979ceb",
     },
     html: {
-      href: "https://dev.azure.com/fabrikam/web/qr.aspx?pguid=6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c&qid=342f0f44-4069-46b1-a940-3d0468979ceb",
+      href: "https://tfs.example.com/DefaultCollection/web/qr.aspx?pguid=6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c&qid=342f0f44-4069-46b1-a940-3d0468979ceb",
     },
     parent: {
-      href: "https://dev.azure.com/fabrikam/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/queries/8a8c8212-15ca-41ed-97aa-1d6fbfbcd581",
+      href: "https://tfs.example.com/DefaultCollection/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/queries/8a8c8212-15ca-41ed-97aa-1d6fbfbcd581",
     },
     wiql: {
-      href: "https://dev.azure.com/fabrikam/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/wiql/342f0f44-4069-46b1-a940-3d0468979ceb",
+      href: "https://tfs.example.com/DefaultCollection/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/wiql/342f0f44-4069-46b1-a940-3d0468979ceb",
     },
   },
-  url: "https://dev.azure.com/fabrikam/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/queries/342f0f44-4069-46b1-a940-3d0468979ceb",
+  url: "https://tfs.example.com/DefaultCollection/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/queries/342f0f44-4069-46b1-a940-3d0468979ceb",
 };
 
 export const _mockQueryResults = {
@@ -500,91 +500,91 @@ export const _mockQueryResults = {
     {
       referenceName: "System.Id",
       name: "ID",
-      url: "https://dev.azure.com/fabrikam/_apis/wit/fields/System.Id",
+      url: "https://tfs.example.com/DefaultCollection/_apis/wit/fields/System.Id",
     },
     {
       referenceName: "System.WorkItemType",
       name: "Work Item Type",
-      url: "https://dev.azure.com/fabrikam/_apis/wit/fields/System.WorkItemType",
+      url: "https://tfs.example.com/DefaultCollection/_apis/wit/fields/System.WorkItemType",
     },
     {
       referenceName: "System.Title",
       name: "Title",
-      url: "https://dev.azure.com/fabrikam/_apis/wit/fields/System.Title",
+      url: "https://tfs.example.com/DefaultCollection/_apis/wit/fields/System.Title",
     },
     {
       referenceName: "System.AssignedTo",
       name: "Assigned To",
-      url: "https://dev.azure.com/fabrikam/_apis/wit/fields/System.AssignedTo",
+      url: "https://tfs.example.com/DefaultCollection/_apis/wit/fields/System.AssignedTo",
     },
     {
       referenceName: "System.State",
       name: "State",
-      url: "https://dev.azure.com/fabrikam/_apis/wit/fields/System.State",
+      url: "https://tfs.example.com/DefaultCollection/_apis/wit/fields/System.State",
     },
   ],
   workItemRelations: [
     {
       target: {
         id: 4,
-        url: "https://dev.azure.com/fabrikam/_apis/wit/workItems/4",
+        url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/4",
       },
     },
     {
       target: {
         id: 5,
-        url: "https://dev.azure.com/fabrikam/_apis/wit/workItems/5",
+        url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/5",
       },
     },
     {
       target: {
         id: 6,
-        url: "https://dev.azure.com/fabrikam/_apis/wit/workItems/6",
+        url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/6",
       },
     },
     {
       target: {
         id: 7,
-        url: "https://dev.azure.com/fabrikam/_apis/wit/workItems/7",
+        url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/7",
       },
     },
     {
       rel: "System.LinkTypes.Hierarchy-Forward",
       source: {
         id: 7,
-        url: "https://dev.azure.com/fabrikam/_apis/wit/workItems/7",
+        url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/7",
       },
       target: {
         id: 8,
-        url: "https://dev.azure.com/fabrikam/_apis/wit/workItems/8",
+        url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/8",
       },
     },
     {
       rel: "System.LinkTypes.Hierarchy-Forward",
       source: {
         id: 7,
-        url: "https://dev.azure.com/fabrikam/_apis/wit/workItems/7",
+        url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/7",
       },
       target: {
         id: 9,
-        url: "https://dev.azure.com/fabrikam/_apis/wit/workItems/9",
+        url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/9",
       },
     },
     {
       target: {
         id: 20,
-        url: "https://dev.azure.com/fabrikam/_apis/wit/workItems/20",
+        url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/20",
       },
     },
     {
       rel: "System.LinkTypes.Hierarchy-Forward",
       source: {
         id: 20,
-        url: "https://dev.azure.com/fabrikam/_apis/wit/workItems/20",
+        url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/20",
       },
       target: {
         id: 1,
-        url: "https://dev.azure.com/fabrikam/_apis/wit/workItems/1",
+        url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/1",
       },
     },
   ],
@@ -601,34 +601,34 @@ export const _mockWorkItemRevisions = [
       "System.Title": "JavaScript implementation for Microsoft Account",
       "System.CreatedBy": {
         displayName: "Jamal Hartnett",
-        url: "https://vssps.dev.azure.com/fabrikam/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+        url: "https://tfs.example.com/DefaultCollection/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
         _links: {
           avatar: {
-            href: "https://dev.azure.com/mseng/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
+            href: "https://tfs.example.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
           },
         },
         id: "d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
         uniqueName: "fabrikamfiber4@hotmail.com",
-        imageUrl: "https://dev.azure.com/fabrikam/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+        imageUrl: "https://tfs.example.com/DefaultCollection/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
         descriptor: "aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
       },
       "System.ChangedBy": {
         displayName: "Jamal Hartnett",
-        url: "https://vssps.dev.azure.com/fabrikam/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+        url: "https://tfs.example.com/DefaultCollection/_apis/Identities/d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
         _links: {
           avatar: {
-            href: "https://dev.azure.com/mseng/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
+            href: "https://tfs.example.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
           },
         },
         id: "d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
         uniqueName: "fabrikamfiber4@hotmail.com",
-        imageUrl: "https://dev.azure.com/fabrikam/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
+        imageUrl: "https://tfs.example.com/DefaultCollection/_api/_common/identityImage?id=d291b0c4-a05c-4ea6-8df1-4b41d5f39eff",
         descriptor: "aad.YTkzODFkODYtNTYxYS03ZDdiLWJjM2QtZDUzMjllMjM5OTAz",
       },
       "System.CreatedDate": "2019-01-15T10:30:00.000Z",
       "System.ChangedDate": "2019-01-15T10:30:00.000Z",
     },
-    url: "https://dev.azure.com/fabrikam/_apis/wit/workItems/299/revisions/1",
+    url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/299/revisions/1",
   },
   {
     id: 299,
@@ -640,15 +640,15 @@ export const _mockWorkItemRevisions = [
       "System.Title": "JavaScript implementation for Microsoft Account",
       "System.AssignedTo": {
         displayName: "Christie Church",
-        url: "https://vssps.dev.azure.com/fabrikam/_apis/Identities/8c8c7d32-6b1b-47f4-b2e9-30b477b5ab3d",
+        url: "https://tfs.example.com/DefaultCollection/_apis/Identities/8c8c7d32-6b1b-47f4-b2e9-30b477b5ab3d",
         _links: {
           avatar: {
-            href: "https://dev.azure.com/mseng/_apis/GraphProfile/MemberAvatars/aad.OGM4YzdkMzItNmIxYi00N2Y0LWIyZTktMzBiNDc3YjVhYjNk",
+            href: "https://tfs.example.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/aad.OGM4YzdkMzItNmIxYi00N2Y0LWIyZTktMzBiNDc3YjVhYjNk",
           },
         },
         id: "8c8c7d32-6b1b-47f4-b2e9-30b477b5ab3d",
         uniqueName: "fabrikamfiber5@hotmail.com",
-        imageUrl: "https://dev.azure.com/fabrikam/_api/_common/identityImage?id=8c8c7d32-6b1b-47f4-b2e9-30b477b5ab3d",
+        imageUrl: "https://tfs.example.com/DefaultCollection/_api/_common/identityImage?id=8c8c7d32-6b1b-47f4-b2e9-30b477b5ab3d",
         descriptor: "aad.OGM4YzdkMzItNmIxYi00N2Y0LWIyZTktMzBiNDc3YjVhYjNk",
       },
       "System.CreatedBy": {
@@ -660,6 +660,6 @@ export const _mockWorkItemRevisions = [
       "System.CreatedDate": "2019-01-15T10:30:00.000Z",
       "System.ChangedDate": "2019-01-16T14:20:00.000Z",
     },
-    url: "https://dev.azure.com/fabrikam/_apis/wit/workItems/299/revisions/2",
+    url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/299/revisions/2",
   },
 ];
