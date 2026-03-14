@@ -83,7 +83,7 @@ describe("configureWorkTools", () => {
             startDate: null,
             finishDate: null,
           },
-          url: "https://dev.azure.com/fabrikam/6d823a47-2d51-4f31-acff-74927f88ee1e/748b18b6-4b3c-425a-bcae-ff9b3e703012/_apis/work/teamsettings/iterations/a589a806-bf11-4d4f-a031-c19813331553",
+          url: "https://tfs.example.com/DefaultCollection/6d823a47-2d51-4f31-acff-74927f88ee1e/748b18b6-4b3c-425a-bcae-ff9b3e703012/_apis/work/teamsettings/iterations/a589a806-bf11-4d4f-a031-c19813331553",
         },
       ]);
 
@@ -107,7 +107,7 @@ describe("configureWorkTools", () => {
                 startDate: null,
                 finishDate: null,
               },
-              url: "https://dev.azure.com/fabrikam/6d823a47-2d51-4f31-acff-74927f88ee1e/748b18b6-4b3c-425a-bcae-ff9b3e703012/_apis/work/teamsettings/iterations/a589a806-bf11-4d4f-a031-c19813331553",
+              url: "https://tfs.example.com/DefaultCollection/6d823a47-2d51-4f31-acff-74927f88ee1e/748b18b6-4b3c-425a-bcae-ff9b3e703012/_apis/work/teamsettings/iterations/a589a806-bf11-4d4f-a031-c19813331553",
             },
           ],
           null,
@@ -200,7 +200,7 @@ describe("configureWorkTools", () => {
           structureType: TreeNodeStructureType.Area,
           hasChildren: true,
           path: "\\fabrikam\\area",
-          url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Areas",
+          url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Areas",
           children: [],
         },
         {
@@ -210,7 +210,7 @@ describe("configureWorkTools", () => {
           structureType: TreeNodeStructureType.Iteration,
           hasChildren: true,
           path: "\\fabrikam\\iteration",
-          url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations",
+          url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations",
           children: [
             {
               id: 126393,
@@ -219,7 +219,7 @@ describe("configureWorkTools", () => {
               structureType: TreeNodeStructureType.Iteration,
               hasChildren: false,
               path: "\\fabrikam\\iteration\\Sprint 1",
-              url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations/Sprint%201",
+              url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations/Sprint%201",
               attributes: {
                 startDate: "2025-01-01T00:00:00Z",
                 finishDate: "2025-01-14T23:59:59Z",
@@ -232,7 +232,7 @@ describe("configureWorkTools", () => {
               structureType: TreeNodeStructureType.Iteration,
               hasChildren: false,
               path: "\\fabrikam\\iteration\\Sprint 2",
-              url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations/Sprint%202",
+              url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations/Sprint%202",
               attributes: {
                 startDate: "2025-01-15T00:00:00Z",
                 finishDate: "2025-01-28T23:59:59Z",
@@ -259,7 +259,7 @@ describe("configureWorkTools", () => {
           structureType: TreeNodeStructureType.Iteration,
           hasChildren: true,
           path: "\\fabrikam\\iteration",
-          url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations",
+          url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations",
           children: [
             {
               id: 126393,
@@ -268,7 +268,7 @@ describe("configureWorkTools", () => {
               structureType: TreeNodeStructureType.Iteration,
               hasChildren: false,
               path: "\\fabrikam\\iteration\\Sprint 1",
-              url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations/Sprint%201",
+              url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations/Sprint%201",
               attributes: {
                 startDate: "2025-01-01T00:00:00Z",
                 finishDate: "2025-01-14T23:59:59Z",
@@ -281,7 +281,7 @@ describe("configureWorkTools", () => {
               structureType: TreeNodeStructureType.Iteration,
               hasChildren: false,
               path: "\\fabrikam\\iteration\\Sprint 2",
-              url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations/Sprint%202",
+              url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations/Sprint%202",
               attributes: {
                 startDate: "2025-01-15T00:00:00Z",
                 finishDate: "2025-01-28T23:59:59Z",
@@ -309,7 +309,7 @@ describe("configureWorkTools", () => {
           structureType: TreeNodeStructureType.Iteration,
           hasChildren: true,
           path: "\\fabrikam\\iteration",
-          url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations",
+          url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations",
           children: [],
         },
       ]);
@@ -330,7 +330,7 @@ describe("configureWorkTools", () => {
           structureType: TreeNodeStructureType.Iteration,
           hasChildren: true,
           path: "\\fabrikam\\iteration",
-          url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations",
+          url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations",
           children: [],
         },
       ];
@@ -353,7 +353,7 @@ describe("configureWorkTools", () => {
           structureType: TreeNodeStructureType.Area,
           hasChildren: true,
           path: "\\fabrikam\\area",
-          url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Areas",
+          url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Areas",
           children: [],
         },
         {
@@ -363,7 +363,7 @@ describe("configureWorkTools", () => {
           structureType: TreeNodeStructureType.Iteration,
           hasChildren: false,
           path: "\\fabrikam\\iteration",
-          url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations",
+          url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations",
           children: [],
         },
       ]);
@@ -386,7 +386,7 @@ describe("configureWorkTools", () => {
           structureType: TreeNodeStructureType.Iteration,
           hasChildren: false,
           path: "\\fabrikam\\iteration",
-          url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations",
+          url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations",
           children: [],
         },
       ];
@@ -409,7 +409,7 @@ describe("configureWorkTools", () => {
           structureType: TreeNodeStructureType.Area,
           hasChildren: true,
           path: "\\fabrikam\\area",
-          url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Areas",
+          url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Areas",
           children: [],
         },
       ]);
@@ -483,7 +483,7 @@ describe("configureWorkTools", () => {
           structureType: TreeNodeStructureType.Iteration,
           hasChildren: false,
           path: "\\fabrikam\\iteration",
-          url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations",
+          url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations",
           children: undefined,
         },
       ]);
@@ -505,7 +505,7 @@ describe("configureWorkTools", () => {
           structureType: TreeNodeStructureType.Iteration,
           hasChildren: false,
           path: "\\fabrikam\\iteration",
-          url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations",
+          url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations",
         },
       ];
 
@@ -570,7 +570,7 @@ describe("configureWorkTools", () => {
           structureType: TreeNodeStructureType.Iteration,
           hasChildren: true,
           path: "\\fabrikam\\iteration",
-          url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations",
+          url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations",
           children: [
             {
               id: 126393,
@@ -579,7 +579,7 @@ describe("configureWorkTools", () => {
               structureType: TreeNodeStructureType.Iteration,
               hasChildren: false,
               path: "\\fabrikam\\iteration\\Sprint 1",
-              url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations/Sprint%201",
+              url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations/Sprint%201",
               attributes: {
                 startDate: "2025-01-01T00:00:00Z",
                 finishDate: "2025-01-14T23:59:59Z",
@@ -606,7 +606,7 @@ describe("configureWorkTools", () => {
         structureType: TreeNodeStructureType.Iteration,
         hasChildren: false,
         path: "\\fabrikam\\iteration\\Sprint 1",
-        url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations/Sprint%201",
+        url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations/Sprint%201",
         attributes: {
           startDate: "2025-01-01T00:00:00Z",
           finishDate: "2025-01-14T23:59:59Z",
@@ -629,7 +629,7 @@ describe("configureWorkTools", () => {
           structureType: TreeNodeStructureType.Iteration,
           hasChildren: true,
           path: "\\fabrikam\\iteration",
-          url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations",
+          url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations",
           children: [
             {
               id: 126393,
@@ -638,7 +638,7 @@ describe("configureWorkTools", () => {
               structureType: TreeNodeStructureType.Iteration,
               hasChildren: false,
               path: "\\fabrikam\\iteration\\Sprint 1",
-              url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations/Sprint%201",
+              url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations/Sprint%201",
               attributes: {
                 startDate: "2025-01-01T00:00:00Z",
                 finishDate: "2025-01-14T23:59:59Z",
@@ -651,7 +651,7 @@ describe("configureWorkTools", () => {
               structureType: TreeNodeStructureType.Iteration,
               hasChildren: false,
               path: "\\fabrikam\\iteration\\Sprint 2",
-              url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations/Sprint%202",
+              url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations/Sprint%202",
               attributes: {
                 startDate: "2025-01-15T00:00:00Z",
                 finishDate: "2025-01-28T23:59:59Z",
@@ -679,7 +679,7 @@ describe("configureWorkTools", () => {
           structureType: TreeNodeStructureType.Iteration,
           hasChildren: true,
           path: "\\fabrikam\\iteration",
-          url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations",
+          url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations",
           children: [
             {
               id: 126393,
@@ -688,7 +688,7 @@ describe("configureWorkTools", () => {
               structureType: TreeNodeStructureType.Iteration,
               hasChildren: false,
               path: "\\fabrikam\\iteration\\Sprint 1",
-              url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations/Sprint%201",
+              url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations/Sprint%201",
               attributes: {
                 startDate: "2025-01-01T00:00:00Z",
                 finishDate: "2025-01-14T23:59:59Z",
@@ -716,7 +716,7 @@ describe("configureWorkTools", () => {
           structureType: TreeNodeStructureType.Iteration,
           hasChildren: true,
           path: "\\fabrikam\\iteration",
-          url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations",
+          url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations",
           children: [
             {
               id: 126393,
@@ -725,7 +725,7 @@ describe("configureWorkTools", () => {
               structureType: TreeNodeStructureType.Iteration,
               hasChildren: true,
               path: "\\fabrikam\\iteration\\Level 1 A",
-              url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations/Level%201%20A",
+              url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations/Level%201%20A",
               children: [
                 {
                   id: 126395,
@@ -734,7 +734,7 @@ describe("configureWorkTools", () => {
                   structureType: TreeNodeStructureType.Iteration,
                   hasChildren: false,
                   path: "\\fabrikam\\iteration\\Level 1 A\\Sprint 1",
-                  url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations/Level%201%20A/Sprint%201",
+                  url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations/Level%201%20A/Sprint%201",
                 },
                 {
                   id: 126396,
@@ -743,7 +743,7 @@ describe("configureWorkTools", () => {
                   structureType: TreeNodeStructureType.Iteration,
                   hasChildren: false,
                   path: "\\fabrikam\\iteration\\Level 1 A\\Sprint 2",
-                  url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations/Level%201%20A/Sprint%202",
+                  url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations/Level%201%20A/Sprint%202",
                 },
               ],
             },
@@ -754,7 +754,7 @@ describe("configureWorkTools", () => {
               structureType: TreeNodeStructureType.Iteration,
               hasChildren: true,
               path: "\\fabrikam\\iteration\\Archived",
-              url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations/Archived",
+              url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations/Archived",
               children: [
                 {
                   id: 126397,
@@ -763,7 +763,7 @@ describe("configureWorkTools", () => {
                   structureType: TreeNodeStructureType.Iteration,
                   hasChildren: false,
                   path: "\\fabrikam\\iteration\\Archived\\Old Sprint 1",
-                  url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations/Archived/Old%20Sprint%201",
+                  url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations/Archived/Old%20Sprint%201",
                 },
                 {
                   id: 126398,
@@ -772,7 +772,7 @@ describe("configureWorkTools", () => {
                   structureType: TreeNodeStructureType.Iteration,
                   hasChildren: false,
                   path: "\\fabrikam\\iteration\\Archived\\Old Sprint 2",
-                  url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations/Archived/Old%20Sprint%202",
+                  url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations/Archived/Old%20Sprint%202",
                 },
               ],
             },
@@ -828,7 +828,7 @@ describe("configureWorkTools", () => {
           structureType: TreeNodeStructureType.Iteration,
           hasChildren: true,
           path: "\\fabrikam\\iteration",
-          url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations",
+          url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations",
           children: [
             {
               id: 126393,
@@ -837,7 +837,7 @@ describe("configureWorkTools", () => {
               structureType: TreeNodeStructureType.Iteration,
               hasChildren: false,
               path: "\\fabrikam\\iteration\\Sprint 1",
-              url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations/Sprint%201",
+              url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations/Sprint%201",
             },
             {
               id: 126394,
@@ -846,7 +846,7 @@ describe("configureWorkTools", () => {
               structureType: TreeNodeStructureType.Iteration,
               hasChildren: false,
               path: "\\fabrikam\\iteration\\Sprint 2",
-              url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations/Sprint%202",
+              url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations/Sprint%202",
             },
             {
               id: 126395,
@@ -855,7 +855,7 @@ describe("configureWorkTools", () => {
               structureType: TreeNodeStructureType.Iteration,
               hasChildren: false,
               path: "\\fabrikam\\iteration\\Sprint 3",
-              url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations/Sprint%203",
+              url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations/Sprint%203",
             },
           ],
         },
@@ -895,7 +895,7 @@ describe("configureWorkTools", () => {
           structureType: TreeNodeStructureType.Iteration,
           hasChildren: true,
           path: "\\fabrikam\\iteration",
-          url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations",
+          url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations",
           children: [
             {
               id: 126393,
@@ -904,7 +904,7 @@ describe("configureWorkTools", () => {
               structureType: TreeNodeStructureType.Iteration,
               hasChildren: false,
               path: "\\fabrikam\\iteration\\Sprint 1",
-              url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations/Sprint%201",
+              url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations/Sprint%201",
             },
           ],
         },
@@ -941,7 +941,7 @@ describe("configureWorkTools", () => {
           structureType: TreeNodeStructureType.Iteration,
           hasChildren: true,
           path: "\\fabrikam\\iteration",
-          url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations",
+          url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations",
           children: [
             {
               id: undefined, // Node with no id
@@ -950,7 +950,7 @@ describe("configureWorkTools", () => {
               structureType: TreeNodeStructureType.Iteration,
               hasChildren: false,
               path: "\\fabrikam\\iteration\\No ID Node",
-              url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations/No%20ID%20Node",
+              url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations/No%20ID%20Node",
             },
             {
               id: 126394,
@@ -959,7 +959,7 @@ describe("configureWorkTools", () => {
               structureType: TreeNodeStructureType.Iteration,
               hasChildren: false,
               path: "\\fabrikam\\iteration\\Sprint 1",
-              url: "https://dev.azure.com/fabrikam/_apis/wit/classificationNodes/Iterations/Sprint%201",
+              url: "https://tfs.example.com/DefaultCollection/_apis/wit/classificationNodes/Iterations/Sprint%201",
             },
           ],
         },
@@ -1002,7 +1002,7 @@ describe("configureWorkTools", () => {
           startDate: null,
           finishDate: null,
         },
-        url: "https://dev.azure.com/fabrikam/6d823a47-2d51-4f31-acff-74927f88ee1e/748b18b6-4b3c-425a-bcae-ff9b3e703012/_apis/work/teamsettings/iterations/a589a806-bf11-4d4f-a031-c19813331553",
+        url: "https://tfs.example.com/DefaultCollection/6d823a47-2d51-4f31-acff-74927f88ee1e/748b18b6-4b3c-425a-bcae-ff9b3e703012/_apis/work/teamsettings/iterations/a589a806-bf11-4d4f-a031-c19813331553",
       });
 
       const params = {
@@ -1040,7 +1040,7 @@ describe("configureWorkTools", () => {
                 startDate: null,
                 finishDate: null,
               },
-              url: "https://dev.azure.com/fabrikam/6d823a47-2d51-4f31-acff-74927f88ee1e/748b18b6-4b3c-425a-bcae-ff9b3e703012/_apis/work/teamsettings/iterations/a589a806-bf11-4d4f-a031-c19813331553",
+              url: "https://tfs.example.com/DefaultCollection/6d823a47-2d51-4f31-acff-74927f88ee1e/748b18b6-4b3c-425a-bcae-ff9b3e703012/_apis/work/teamsettings/iterations/a589a806-bf11-4d4f-a031-c19813331553",
             },
           ],
           null,
@@ -1153,13 +1153,13 @@ describe("configureWorkTools", () => {
         path: "\\fabrikam\\fiber\\tfvc\\area",
         _links: {
           self: {
-            href: "https://dev.azure.com/fabrikam/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/classificationNodes/Areas/Web",
+            href: "https://tfs.example.com/DefaultCollection/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/classificationNodes/Areas/Web",
           },
           parent: {
-            href: "https://dev.azure.com/fabrikam/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/classificationNodes/Areas",
+            href: "https://tfs.example.com/DefaultCollection/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/classificationNodes/Areas",
           },
         },
-        url: "https://dev.azure.com/fabrikam/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/classificationNodes/Areas/Web",
+        url: "https://tfs.example.com/DefaultCollection/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/classificationNodes/Areas/Web",
       });
 
       const params = {
@@ -1199,13 +1199,13 @@ describe("configureWorkTools", () => {
               path: "\\fabrikam\\fiber\\tfvc\\area",
               _links: {
                 self: {
-                  href: "https://dev.azure.com/fabrikam/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/classificationNodes/Areas/Web",
+                  href: "https://tfs.example.com/DefaultCollection/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/classificationNodes/Areas/Web",
                 },
                 parent: {
-                  href: "https://dev.azure.com/fabrikam/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/classificationNodes/Areas",
+                  href: "https://tfs.example.com/DefaultCollection/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/classificationNodes/Areas",
                 },
               },
-              url: "https://dev.azure.com/fabrikam/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/classificationNodes/Areas/Web",
+              url: "https://tfs.example.com/DefaultCollection/6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c/_apis/wit/classificationNodes/Areas/Web",
             },
           ],
           null,
@@ -1376,10 +1376,10 @@ describe("configureWorkTools", () => {
               url: "https://spsprodeus24.vssps.visualstudio.com/A6ae0268e-4307-4135-87ef-285d5153a124/_apis/Identities/b4754e26-7767-52c6-939g-21cc067ddc37",
               _links: {
                 avatar: {
-                  href: "https://dev.azure.com/testorg/_apis/GraphProfile/MemberAvatars/aad.N2NkZmE3NGUtOTk1Ny03OTVjLTliOWYtMWEzM2ZmMjkxZjQy",
+                  href: "https://tfs.example.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/aad.N2NkZmE3NGUtOTk1Ny03OTVjLTliOWYtMWEzM2ZmMjkxZjQy",
                 },
               },
-              imageUrl: "https://dev.azure.com/testorg/_apis/GraphProfile/MemberAvatars/aad.N2NkZmE3NGUtOTk1Ny03OTVjLTliOWYtMWEzM2ZmMjkxZjQy",
+              imageUrl: "https://tfs.example.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/aad.N2NkZmE3NGUtOTk1Ny03OTVjLTliOWYtMWEzM2ZmMjkxZjQy",
               descriptor: "aad.ZjIzNGU3ZTEtODFhYy00NjIzLWI4ZjUtMzIxNzFmNmNhMjUy",
             },
             activities: [
@@ -1389,7 +1389,7 @@ describe("configureWorkTools", () => {
               },
             ],
             daysOff: [],
-            url: "https://dev.azure.com/testorg/59e5c445-9b24-49c6-9d6c-adf2247ce589/914f4df1-d3cc-44a6-b38e-72ad06a58ea9/_apis/work/teamsettings/iterations/299567e9-f6e6-4a9b-89c8-7a9722e949d7/capacities/b4754e26-7767-52c6-939g-21cc067ddc37",
+            url: "https://tfs.example.com/DefaultCollection/59e5c445-9b24-49c6-9d6c-adf2247ce589/914f4df1-d3cc-44a6-b38e-72ad06a58ea9/_apis/work/teamsettings/iterations/299567e9-f6e6-4a9b-89c8-7a9722e949d7/capacities/b4754e26-7767-52c6-939g-21cc067ddc37",
           },
           {
             teamMember: {
@@ -1399,10 +1399,10 @@ describe("configureWorkTools", () => {
               url: "https://spsprodeus24.vssps.visualstudio.com/A6ae0268e-4307-4135-87ef-285d5153a124/_apis/Identities/9a53abc4-0cb4-40a1-ab5c-8a1fde9aa565",
               _links: {
                 avatar: {
-                  href: "https://dev.azure.com/testorg/_apis/GraphProfile/MemberAvatars/aad.MTFiZGYzMTktNDI5Zi03MDYyLTliOTgtODdlYmJkNTY1NzU5",
+                  href: "https://tfs.example.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/aad.MTFiZGYzMTktNDI5Zi03MDYyLTliOTgtODdlYmJkNTY1NzU5",
                 },
               },
-              imageUrl: "https://dev.azure.com/testorg/_apis/GraphProfile/MemberAvatars/aad.MTFiZGYzMTktNDI5Zi03MDYyLTliOTgtODdlYmJkNTY1NzU5",
+              imageUrl: "https://tfs.example.com/DefaultCollection/_apis/GraphProfile/MemberAvatars/aad.MTFiZGYzMTktNDI5Zi03MDYyLTliOTgtODdlYmJkNTY1NzU5",
               descriptor: "aad.YjMxOGZkNDUtNzQ2Mi00Njk4LWFjMTEtZGJmOTgxZGVjNzYz",
             },
             activities: [
@@ -1417,7 +1417,7 @@ describe("configureWorkTools", () => {
                 end: "2025-10-29T00:00:00.000Z",
               },
             ],
-            url: "https://dev.azure.com/testorg/59e5c445-9b24-49c6-9d6c-adf2247ce589/914f4df1-d3cc-44a6-b38e-72ad06a58ea9/_apis/work/teamsettings/iterations/299567e9-f6e6-4a9b-89c8-7a9722e949d7/capacities/9a53abc4-0cb4-40a1-ab5c-8a1fde9aa565",
+            url: "https://tfs.example.com/DefaultCollection/59e5c445-9b24-49c6-9d6c-adf2247ce589/914f4df1-d3cc-44a6-b38e-72ad06a58ea9/_apis/work/teamsettings/iterations/299567e9-f6e6-4a9b-89c8-7a9722e949d7/capacities/9a53abc4-0cb4-40a1-ab5c-8a1fde9aa565",
           },
         ],
         totalCapacityPerDay: 10,
@@ -1577,7 +1577,7 @@ describe("configureWorkTools", () => {
               },
             ],
             daysOff: [],
-            url: "https://dev.azure.com/example/_apis/work/teamsettings/iterations/test-id/capacities/test-user",
+            url: "https://tfs.example.com/DefaultCollection/_apis/work/teamsettings/iterations/test-id/capacities/test-user",
           },
         ],
         totalCapacityPerDay: 8,
@@ -2264,7 +2264,7 @@ describe("configureWorkTools", () => {
             team: {
               id: "blue-team-id",
               name: "Blue Team",
-              url: "https://dev.azure.com/example/project/_apis/projects/project-id/teams/blue-team-id",
+              url: "https://tfs.example.com/DefaultCollection/project/_apis/projects/project-id/teams/blue-team-id",
             },
             totalCapacity: {
               totalCapacityPerDay: 16,
@@ -2275,7 +2275,7 @@ describe("configureWorkTools", () => {
             team: {
               id: "yellow-team-id",
               name: "Yellow Team",
-              url: "https://dev.azure.com/example/project/_apis/projects/project-id/teams/yellow-team-id",
+              url: "https://tfs.example.com/DefaultCollection/project/_apis/projects/project-id/teams/yellow-team-id",
             },
             totalCapacity: {
               totalCapacityPerDay: 24,
@@ -2302,7 +2302,7 @@ describe("configureWorkTools", () => {
             team: {
               id: "blue-team-id",
               name: "Blue Team",
-              url: "https://dev.azure.com/example/project/_apis/projects/project-id/teams/blue-team-id",
+              url: "https://tfs.example.com/DefaultCollection/project/_apis/projects/project-id/teams/blue-team-id",
             },
             totalCapacity: {
               totalCapacityPerDay: 16,
@@ -2313,7 +2313,7 @@ describe("configureWorkTools", () => {
             team: {
               id: "yellow-team-id",
               name: "Yellow Team",
-              url: "https://dev.azure.com/example/project/_apis/projects/project-id/teams/yellow-team-id",
+              url: "https://tfs.example.com/DefaultCollection/project/_apis/projects/project-id/teams/yellow-team-id",
             },
             totalCapacity: {
               totalCapacityPerDay: 24,
@@ -2413,7 +2413,7 @@ describe("configureWorkTools", () => {
             team: {
               id: "main-team-id",
               name: "Main Development Team",
-              url: "https://dev.azure.com/example/project/_apis/projects/project-id/teams/main-team-id",
+              url: "https://tfs.example.com/DefaultCollection/project/_apis/projects/project-id/teams/main-team-id",
             },
             totalCapacity: {
               totalCapacityPerDay: 32,
@@ -2440,7 +2440,7 @@ describe("configureWorkTools", () => {
             team: {
               id: "main-team-id",
               name: "Main Development Team",
-              url: "https://dev.azure.com/example/project/_apis/projects/project-id/teams/main-team-id",
+              url: "https://tfs.example.com/DefaultCollection/project/_apis/projects/project-id/teams/main-team-id",
             },
             totalCapacity: {
               totalCapacityPerDay: 32,
@@ -2536,7 +2536,7 @@ describe("configureWorkTools", () => {
         defaultValue: "Fabrikam\\Team A",
         field: {
           referenceName: "System.AreaPath",
-          url: "https://dev.azure.com/fabrikam/_apis/wit/fields/System.AreaPath",
+          url: "https://tfs.example.com/DefaultCollection/_apis/wit/fields/System.AreaPath",
         },
         values: [
           { value: "Fabrikam\\Team A", includeChildren: true },
@@ -2581,7 +2581,7 @@ describe("configureWorkTools", () => {
         defaultAreaPath: "Fabrikam\\Team A",
         areaPathField: {
           referenceName: "System.AreaPath",
-          url: "https://dev.azure.com/fabrikam/_apis/wit/fields/System.AreaPath",
+          url: "https://tfs.example.com/DefaultCollection/_apis/wit/fields/System.AreaPath",
         },
         areaPaths: [
           { value: "Fabrikam\\Team A", includeChildren: true },

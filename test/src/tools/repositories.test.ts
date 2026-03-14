@@ -7,6 +7,18 @@ import { configureRepoTools, REPO_TOOLS } from "../../../src/tools/repositories"
 import { PullRequestStatus, GitVersionType, GitPullRequestQueryType, CommentThreadStatus, VersionControlRecursionType } from "azure-devops-node-api/interfaces/GitInterfaces.js";
 import { getCurrentUserDetails, getUserIdFromEmail } from "../../../src/tools/auth";
 
+// Mock the logger module
+jest.mock("../../../src/logger.js", () => ({
+  logger: {
+    info: jest.fn(),
+    error: jest.fn(),
+    warn: jest.fn(),
+    debug: jest.fn(),
+  },
+}));
+
+import { logger } from "../../../src/logger";
+
 // Mock the auth module
 jest.mock("../../../src/tools/auth", () => ({
   getCurrentUserDetails: jest.fn(),
@@ -1486,7 +1498,7 @@ describe("repos tools", () => {
           isDisabled: false,
           isFork: false,
           isInMaintenance: false,
-          webUrl: "https://dev.azure.com/org/project/_git/repo1",
+          webUrl: "https://tfs.example.com/DefaultCollection/project/_git/repo1",
           size: 1024,
         },
         {
@@ -1495,7 +1507,7 @@ describe("repos tools", () => {
           isDisabled: false,
           isFork: true,
           isInMaintenance: false,
-          webUrl: "https://dev.azure.com/org/project/_git/repo2",
+          webUrl: "https://tfs.example.com/DefaultCollection/project/_git/repo2",
           size: 2048,
         },
       ];
@@ -3738,9 +3750,6 @@ describe("repos tools", () => {
       mockGitApi.getPullRequest.mockResolvedValue(mockPR);
       mockGitApi.getPullRequestLabels.mockRejectedValue(new Error("API Error: Labels not accessible"));
 
-      // Mock console.warn to verify warning is logged
-      const consoleSpy = jest.spyOn(console, "warn").mockImplementation();
-
       const params = {
         repositoryId: "repo123",
         pullRequestId: 123,
@@ -3750,7 +3759,7 @@ describe("repos tools", () => {
       const result = await handler(params);
 
       expect(mockGitApi.getPullRequestLabels).toHaveBeenCalledWith("repo123", 123, "testproject", "project123");
-      expect(consoleSpy).toHaveBeenCalledWith("Error fetching PR labels: API Error: Labels not accessible");
+      expect(logger.warn).toHaveBeenCalledWith("Error fetching PR labels: API Error: Labels not accessible");
 
       // Should fall back to empty labelSummary
       const expectedResponse = {
@@ -3759,8 +3768,6 @@ describe("repos tools", () => {
       };
 
       expect(result.content[0].text).toBe(JSON.stringify(expectedResponse, null, 2));
-
-      consoleSpy.mockRestore();
     });
 
     it("should work with both includeLabels and includeWorkItemRefs enabled", async () => {
@@ -4571,7 +4578,9 @@ describe("repos tools", () => {
         vote: "NoVote" as const,
       };
 
-      await expect(handler(params)).rejects.toThrow("Could not determine authenticated user ID.");
+      const result = await handler(params);
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain("Could not determine authenticated user ID.");
       expect(mockGitApi.createPullRequestReviewer).not.toHaveBeenCalled();
     });
 
@@ -4590,7 +4599,9 @@ describe("repos tools", () => {
         vote: "WaitingForAuthor" as const,
       };
 
-      await expect(handler(params)).rejects.toThrow("Reviewer update failed");
+      const result = await handler(params);
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain("Reviewer update failed");
     });
   });
 

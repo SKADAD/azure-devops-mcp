@@ -462,6 +462,10 @@ function configureRepoTools(server: McpServer, tokenProvider: () => Promise<stri
             pullRequestId
           );
 
+          if (!updatedPullRequest) {
+            return { content: [{ type: "text", text: "No reviewers returned after update" }], isError: true };
+          }
+
           const trimmedResponse = updatedPullRequest.map((item) => ({
             displayName: item.displayName,
             id: item.id,

@@ -137,7 +137,6 @@ function configureWikiTools(server: McpServer, tokenProvider: () => Promise<stri
 
         // Normalize the path
         const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-        //const encodedPath = encodeURIComponent(normalizedPath);
 
         // Build the URL for the wiki page API
         const baseUrl = connection.serverUrl.replace(/\/$/, "");

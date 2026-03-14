@@ -41,12 +41,12 @@ export const mockBuildLogs = [
   {
     id: 1,
     type: "Container",
-    url: "https://dev.azure.com/org/proj/_apis/build/builds/123/logs/1",
+    url: "https://tfs.example.com/DefaultCollection/proj/_apis/build/builds/123/logs/1",
   },
   {
     id: 2,
     type: "Task",
-    url: "https://dev.azure.com/org/proj/_apis/build/builds/123/logs/2",
+    url: "https://tfs.example.com/DefaultCollection/proj/_apis/build/builds/123/logs/2",
   },
 ];
 

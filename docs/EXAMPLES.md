@@ -1,6 +1,6 @@
 # Azure DevOps MCP Server: Example Usage
 
-This guide offers step-by-step examples for using the Azure DevOps MCP Server to interact with your Azure DevOps organization. For additional tips and best practices, see the [How To guide](./HOWTO.md).
+This guide offers step-by-step examples for using the Azure DevOps MCP Server to interact with your Azure DevOps Server instance. For additional tips and best practices, see the [How To guide](./HOWTO.md).
 
 > 📝 These examples have been tested and validated only in English. If you encounter issues when using a different language, please open an issue in the repository so we can investigate.
 
@@ -28,7 +28,7 @@ get list of ado projects
 
 ### Get List of Teams
 
-This command returns all Azure DevOps projects for the organization defined in the `mcp.json` file. Similarly, you can retrieve the team context:
+This command returns all Azure DevOps projects for the collection defined in the `mcp.json` file. Similarly, you can retrieve the team context:
 
 ```text
 get list of teams for project contoso

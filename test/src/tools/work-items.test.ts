@@ -206,21 +206,21 @@ describe("configureWorkItemTools", () => {
         {
           id: "assignedtome",
           name: "Assigned to me",
-          url: "https://dev.azure.com/org/project/_apis/work/predefinedQueries/assignedtome",
-          webUrl: "https://dev.azure.com/org/project/project/_workitems/assignedtome",
+          url: "https://tfs.example.com/DefaultCollection/project/_apis/work/predefinedQueries/assignedtome",
+          webUrl: "https://tfs.example.com/DefaultCollection/project/project/_workitems/assignedtome",
           hasMore: false,
           results: [
             {
               id: 115784,
-              url: "https://dev.azure.com/org/_apis/wit/workItems/115784",
+              url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/115784",
             },
             {
               id: 115794,
-              url: "https://dev.azure.com/org/_apis/wit/workItems/115794",
+              url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/115794",
             },
             {
               id: 115792,
-              url: "https://dev.azure.com/org/_apis/wit/workItems/115792",
+              url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/115792",
             },
           ],
         },
@@ -243,21 +243,21 @@ describe("configureWorkItemTools", () => {
             {
               id: "assignedtome",
               name: "Assigned to me",
-              url: "https://dev.azure.com/org/project/_apis/work/predefinedQueries/assignedtome",
-              webUrl: "https://dev.azure.com/org/project/project/_workitems/assignedtome",
+              url: "https://tfs.example.com/DefaultCollection/project/_apis/work/predefinedQueries/assignedtome",
+              webUrl: "https://tfs.example.com/DefaultCollection/project/project/_workitems/assignedtome",
               hasMore: false,
               results: [
                 {
                   id: 115784,
-                  url: "https://dev.azure.com/org/_apis/wit/workItems/115784",
+                  url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/115784",
                 },
                 {
                   id: 115794,
-                  url: "https://dev.azure.com/org/_apis/wit/workItems/115794",
+                  url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/115794",
                 },
                 {
                   id: 115792,
-                  url: "https://dev.azure.com/org/_apis/wit/workItems/115792",
+                  url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/115792",
                 },
               ],
             },
@@ -716,7 +716,7 @@ describe("configureWorkItemTools", () => {
       if (!call) throw new Error("wit_add_work_item_comment tool not registered");
       const [, , , handler] = call;
 
-      mockConnection.serverUrl = "https://dev.azure.com/contoso";
+      mockConnection.serverUrl = "https://tfs.example.com/DefaultCollection";
       (tokenProvider as jest.Mock).mockResolvedValue("fake-token");
 
       // Mock fetch for the API call
@@ -735,11 +735,11 @@ describe("configureWorkItemTools", () => {
       const result = await handler(params);
 
       expect(mockFetch).toHaveBeenCalledWith(
-        "https://dev.azure.com/contoso/Contoso/_apis/wit/workItems/299/comments?format=1&api-version=7.2-preview.4",
+        "https://tfs.example.com/DefaultCollection/Contoso/_apis/wit/workItems/299/comments?format=1&api-version=7.1",
         expect.objectContaining({
           method: "POST",
           headers: expect.objectContaining({
-            "Authorization": "Bearer fake-token",
+            "Authorization": "Basic " + Buffer.from(":fake-token").toString("base64"),
             "Content-Type": "application/json",
           }),
         })
@@ -756,7 +756,7 @@ describe("configureWorkItemTools", () => {
       if (!call) throw new Error("wit_add_work_item_comment tool not registered");
       const [, , , handler] = call;
 
-      mockConnection.serverUrl = "https://dev.azure.com/contoso";
+      mockConnection.serverUrl = "https://tfs.example.com/DefaultCollection";
       (tokenProvider as jest.Mock).mockResolvedValue("fake-token");
 
       // Mock fetch for the API call
@@ -776,11 +776,11 @@ describe("configureWorkItemTools", () => {
       const result = await handler(params);
 
       expect(mockFetch).toHaveBeenCalledWith(
-        "https://dev.azure.com/contoso/Contoso/_apis/wit/workItems/299/comments?format=0&api-version=7.2-preview.4",
+        "https://tfs.example.com/DefaultCollection/Contoso/_apis/wit/workItems/299/comments?format=0&api-version=7.1",
         expect.objectContaining({
           method: "POST",
           headers: expect.objectContaining({
-            "Authorization": "Bearer fake-token",
+            "Authorization": "Basic " + Buffer.from(":fake-token").toString("base64"),
             "Content-Type": "application/json",
           }),
         })
@@ -797,7 +797,7 @@ describe("configureWorkItemTools", () => {
       if (!call) throw new Error("wit_add_work_item_comment tool not registered");
       const [, , , handler] = call;
 
-      mockConnection.serverUrl = "https://dev.azure.com/contoso";
+      mockConnection.serverUrl = "https://tfs.example.com/DefaultCollection";
       (tokenProvider as jest.Mock).mockResolvedValue("fake-token");
 
       // Mock fetch for the API call
@@ -829,7 +829,7 @@ describe("configureWorkItemTools", () => {
       if (!call) throw new Error("wit_update_work_item_comment tool not registered");
       const [, , , handler] = call;
 
-      mockConnection.serverUrl = "https://dev.azure.com/contoso";
+      mockConnection.serverUrl = "https://tfs.example.com/DefaultCollection";
       (tokenProvider as jest.Mock).mockResolvedValue("fake-token");
 
       const mockFetch = jest.fn().mockResolvedValue({
@@ -856,11 +856,11 @@ describe("configureWorkItemTools", () => {
       const result = await handler(params);
 
       expect(mockFetch).toHaveBeenCalledWith(
-        "https://dev.azure.com/contoso/TestProject/_apis/wit/workItems/42/comments/100?format=1&api-version=7.2-preview.4",
+        "https://tfs.example.com/DefaultCollection/TestProject/_apis/wit/workItems/42/comments/100?format=1&api-version=7.1",
         expect.objectContaining({
           method: "PATCH",
           headers: expect.objectContaining({
-            "Authorization": "Bearer fake-token",
+            "Authorization": "Basic " + Buffer.from(":fake-token").toString("base64"),
             "Content-Type": "application/json",
           }),
         })
@@ -878,7 +878,7 @@ describe("configureWorkItemTools", () => {
       if (!call) throw new Error("wit_update_work_item_comment tool not registered");
       const [, , , handler] = call;
 
-      mockConnection.serverUrl = "https://dev.azure.com/contoso";
+      mockConnection.serverUrl = "https://tfs.example.com/DefaultCollection";
       (tokenProvider as jest.Mock).mockResolvedValue("fake-token");
 
       const mockFetch = jest.fn().mockResolvedValue({
@@ -1542,7 +1542,7 @@ describe("configureWorkItemTools", () => {
       const [, , , handler] = call;
 
       // Mock the connection and serverUrl
-      mockConnection.serverUrl = "https://dev.azure.com/contoso";
+      mockConnection.serverUrl = "https://tfs.example.com/DefaultCollection";
 
       // Mock tokenProvider for this test
       (tokenProvider as jest.Mock).mockResolvedValue("fake-token");
@@ -1582,7 +1582,7 @@ describe("configureWorkItemTools", () => {
       if (!call) throw new Error("wit_work_items_link tool not registered");
       const [, , , handler] = call;
 
-      mockConnection.serverUrl = "https://dev.azure.com/contoso";
+      mockConnection.serverUrl = "https://tfs.example.com/DefaultCollection";
 
       const params = {
         project: "TestProject",
@@ -1611,7 +1611,7 @@ describe("configureWorkItemTools", () => {
       if (!call) throw new Error("wit_update_work_items_batch tool not registered");
       const [, , , handler] = call;
 
-      mockConnection.serverUrl = "https://dev.azure.com/contoso";
+      mockConnection.serverUrl = "https://tfs.example.com/DefaultCollection";
       (tokenProvider as jest.Mock).mockResolvedValue("fake-token");
 
       global.fetch = jest.fn().mockResolvedValue({
@@ -1655,11 +1655,11 @@ describe("configureWorkItemTools", () => {
       ];
 
       expect(fetch).toHaveBeenCalledWith(
-        "https://dev.azure.com/contoso/_apis/wit/$batch?api-version=5.0",
+        "https://tfs.example.com/DefaultCollection/_apis/wit/$batch?api-version=5.0",
         expect.objectContaining({
           method: "PATCH",
           headers: expect.objectContaining({
-            "Authorization": "Bearer fake-token",
+            "Authorization": "Basic " + Buffer.from(":fake-token").toString("base64"),
             "Content-Type": "application/json",
           }),
           body: JSON.stringify(expectedBody),
@@ -1676,7 +1676,7 @@ describe("configureWorkItemTools", () => {
       if (!call) throw new Error("wit_update_work_items_batch tool not registered");
       const [, , , handler] = call;
 
-      mockConnection.serverUrl = "https://dev.azure.com/contoso";
+      mockConnection.serverUrl = "https://tfs.example.com/DefaultCollection";
       (tokenProvider as jest.Mock).mockResolvedValue("fake-token");
 
       global.fetch = jest.fn().mockResolvedValue({
@@ -1725,11 +1725,11 @@ describe("configureWorkItemTools", () => {
       ];
 
       expect(fetch).toHaveBeenCalledWith(
-        "https://dev.azure.com/contoso/_apis/wit/$batch?api-version=5.0",
+        "https://tfs.example.com/DefaultCollection/_apis/wit/$batch?api-version=5.0",
         expect.objectContaining({
           method: "PATCH",
           headers: expect.objectContaining({
-            "Authorization": "Bearer fake-token",
+            "Authorization": "Basic " + Buffer.from(":fake-token").toString("base64"),
             "Content-Type": "application/json",
           }),
           body: JSON.stringify(expectedBody),
@@ -1746,7 +1746,7 @@ describe("configureWorkItemTools", () => {
       if (!call) throw new Error("wit_update_work_items_batch tool not registered");
       const [, , , handler] = call;
 
-      mockConnection.serverUrl = "https://dev.azure.com/contoso";
+      mockConnection.serverUrl = "https://tfs.example.com/DefaultCollection";
       (tokenProvider as jest.Mock).mockResolvedValue("fake-token");
 
       global.fetch = jest.fn().mockResolvedValue({
@@ -1780,7 +1780,7 @@ describe("configureWorkItemTools", () => {
       if (!call) throw new Error("wit_work_items_link tool not registered");
       const [, , , handler] = call;
 
-      mockConnection.serverUrl = "https://dev.azure.com/contoso";
+      mockConnection.serverUrl = "https://tfs.example.com/DefaultCollection";
       (tokenProvider as jest.Mock).mockResolvedValue("fake-token");
 
       global.fetch = jest.fn().mockResolvedValue({
@@ -1803,11 +1803,11 @@ describe("configureWorkItemTools", () => {
       const result = await handler(params);
 
       expect(fetch).toHaveBeenCalledWith(
-        "https://dev.azure.com/contoso/_apis/wit/$batch?api-version=5.0",
+        "https://tfs.example.com/DefaultCollection/_apis/wit/$batch?api-version=5.0",
         expect.objectContaining({
           method: "PATCH",
           headers: expect.objectContaining({
-            "Authorization": "Bearer fake-token",
+            "Authorization": "Basic " + Buffer.from(":fake-token").toString("base64"),
             "Content-Type": "application/json",
           }),
         })
@@ -1823,7 +1823,7 @@ describe("configureWorkItemTools", () => {
       if (!call) throw new Error("wit_work_items_link tool not registered");
       const [, , , handler] = call;
 
-      mockConnection.serverUrl = "https://dev.azure.com/contoso";
+      mockConnection.serverUrl = "https://tfs.example.com/DefaultCollection";
       (tokenProvider as jest.Mock).mockResolvedValue("fake-token");
 
       global.fetch = jest.fn().mockResolvedValue({
@@ -1864,12 +1864,12 @@ describe("configureWorkItemTools", () => {
         relations: [
           {
             rel: "System.LinkTypes.Related",
-            url: "https://dev.azure.com/contoso/_apis/wit/workItems/2",
+            url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/2",
             attributes: { isLocked: false, name: "Related" },
           },
           {
             rel: "System.LinkTypes.Related",
-            url: "https://dev.azure.com/contoso/_apis/wit/workItems/3",
+            url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/3",
             attributes: { isLocked: false, name: "Related" },
           },
         ],
@@ -1881,7 +1881,7 @@ describe("configureWorkItemTools", () => {
         relations: [
           {
             rel: "System.LinkTypes.Related",
-            url: "https://dev.azure.com/contoso/_apis/wit/workItems/3",
+            url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/3",
             attributes: { isLocked: false, name: "Related" },
           },
         ],
@@ -1894,7 +1894,7 @@ describe("configureWorkItemTools", () => {
         project: "TestProject",
         id: 1,
         type: "related",
-        url: "https://dev.azure.com/contoso/_apis/wit/workItems/2",
+        url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/2",
       };
 
       const result = await handler(params);
@@ -1920,17 +1920,17 @@ describe("configureWorkItemTools", () => {
         relations: [
           {
             rel: "System.LinkTypes.Related",
-            url: "https://dev.azure.com/contoso/_apis/wit/workItems/2",
+            url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/2",
             attributes: { isLocked: false, name: "Related" },
           },
           {
             rel: "System.LinkTypes.Related",
-            url: "https://dev.azure.com/contoso/_apis/wit/workItems/3",
+            url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/3",
             attributes: { isLocked: false, name: "Related" },
           },
           {
             rel: "System.LinkTypes.Hierarchy-Forward",
-            url: "https://dev.azure.com/contoso/_apis/wit/workItems/4",
+            url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/4",
             attributes: { isLocked: false, name: "Child" },
           },
         ],
@@ -1942,7 +1942,7 @@ describe("configureWorkItemTools", () => {
         relations: [
           {
             rel: "System.LinkTypes.Hierarchy-Forward",
-            url: "https://dev.azure.com/contoso/_apis/wit/workItems/4",
+            url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/4",
             attributes: { isLocked: false, name: "Child" },
           },
         ],
@@ -1991,7 +1991,7 @@ describe("configureWorkItemTools", () => {
           },
           {
             rel: "System.LinkTypes.Related",
-            url: "https://dev.azure.com/contoso/_apis/wit/workItems/2",
+            url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/2",
             attributes: { isLocked: false, name: "Related" },
           },
         ],
@@ -2003,7 +2003,7 @@ describe("configureWorkItemTools", () => {
         relations: [
           {
             rel: "System.LinkTypes.Related",
-            url: "https://dev.azure.com/contoso/_apis/wit/workItems/2",
+            url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/2",
             attributes: { isLocked: false, name: "Related" },
           },
         ],
@@ -2039,7 +2039,7 @@ describe("configureWorkItemTools", () => {
         relations: [
           {
             rel: "System.LinkTypes.Hierarchy-Forward",
-            url: "https://dev.azure.com/contoso/_apis/wit/workItems/4",
+            url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/4",
             attributes: { isLocked: false, name: "Child" },
           },
         ],
@@ -2051,13 +2051,13 @@ describe("configureWorkItemTools", () => {
         project: "TestProject",
         id: 1,
         type: "related",
-        url: "https://dev.azure.com/contoso/_apis/wit/workItems/999",
+        url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/999",
       };
 
       const result = await handler(params);
 
       expect(mockWorkItemTrackingApi.updateWorkItem).not.toHaveBeenCalled();
-      expect(result.content[0].text).toContain("No matching relations found for link type 'related' and URL 'https://dev.azure.com/contoso/_apis/wit/workItems/999'");
+      expect(result.content[0].text).toContain("No matching relations found for link type 'related' and URL 'https://tfs.example.com/DefaultCollection/_apis/wit/workItems/999'");
       expect(result.isError).toBe(true);
     });
 
@@ -2073,7 +2073,7 @@ describe("configureWorkItemTools", () => {
         relations: [
           {
             rel: "System.LinkTypes.Related",
-            url: "https://dev.azure.com/contoso/_apis/wit/workItems/2",
+            url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/2",
             attributes: { isLocked: false, name: "Related" },
           },
         ],
@@ -2086,7 +2086,7 @@ describe("configureWorkItemTools", () => {
         project: "TestProject",
         id: 1,
         type: "related",
-        url: "https://dev.azure.com/contoso/_apis/wit/workItems/2",
+        url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/2",
       };
 
       const result = await handler(params);
@@ -2154,12 +2154,12 @@ describe("configureWorkItemTools", () => {
         relations: [
           {
             rel: "System.LinkTypes.Related",
-            url: "https://dev.azure.com/contoso/_apis/wit/workItems/2",
+            url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/2",
             attributes: { isLocked: false, name: "Related" },
           },
           {
             rel: "System.LinkTypes.Hierarchy-Forward",
-            url: "https://dev.azure.com/contoso/_apis/wit/workItems/3",
+            url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/3",
             attributes: { isLocked: false, name: "Child" },
           },
           {
@@ -2182,7 +2182,7 @@ describe("configureWorkItemTools", () => {
         project: "TestProject",
         id: 1,
         type: "related",
-        url: "https://dev.azure.com/contoso/_apis/wit/workItems/2",
+        url: "https://tfs.example.com/DefaultCollection/_apis/wit/workItems/2",
       };
 
       const result = await handler(params);
@@ -2366,7 +2366,7 @@ describe("configureWorkItemTools", () => {
       if (!call) throw new Error("wit_work_items_link tool not registered");
       const [, , , handler] = call;
 
-      mockConnection.serverUrl = "https://dev.azure.com/contoso";
+      mockConnection.serverUrl = "https://tfs.example.com/DefaultCollection";
       (tokenProvider as jest.Mock).mockResolvedValue("fake-token");
 
       global.fetch = jest.fn().mockResolvedValue({
@@ -2402,7 +2402,7 @@ describe("configureWorkItemTools", () => {
       if (!call) throw new Error("wit_add_child_work_items tool not registered");
       const [, , , handler] = call;
 
-      mockConnection.serverUrl = "https://dev.azure.com/contoso";
+      mockConnection.serverUrl = "https://tfs.example.com/DefaultCollection";
       (tokenProvider as jest.Mock).mockResolvedValue("fake-token");
 
       // Mock fetch for the batch API call
@@ -2429,11 +2429,11 @@ describe("configureWorkItemTools", () => {
       await handler(params);
 
       expect(mockFetch).toHaveBeenCalledWith(
-        "https://dev.azure.com/contoso/_apis/wit/$batch?api-version=5.0",
+        "https://tfs.example.com/DefaultCollection/_apis/wit/$batch?api-version=5.0",
         expect.objectContaining({
           method: "PATCH",
           headers: expect.objectContaining({
-            "Authorization": "Bearer fake-token",
+            "Authorization": "Basic " + Buffer.from(":fake-token").toString("base64"),
             "Content-Type": "application/json",
           }),
           body: expect.stringContaining("TestProject\\\\Area1"),
@@ -2448,7 +2448,7 @@ describe("configureWorkItemTools", () => {
       if (!call) throw new Error("wit_add_child_work_items tool not registered");
       const [, , , handler] = call;
 
-      mockConnection.serverUrl = "https://dev.azure.com/contoso";
+      mockConnection.serverUrl = "https://tfs.example.com/DefaultCollection";
       (tokenProvider as jest.Mock).mockResolvedValue("fake-token");
 
       // Mock fetch for the batch API call
@@ -2476,14 +2476,14 @@ describe("configureWorkItemTools", () => {
 
       // Should not include area or iteration path since they're empty/whitespace
       expect(mockFetch).toHaveBeenCalledWith(
-        "https://dev.azure.com/contoso/_apis/wit/$batch?api-version=5.0",
+        "https://tfs.example.com/DefaultCollection/_apis/wit/$batch?api-version=5.0",
         expect.objectContaining({
           body: expect.not.stringContaining("System.AreaPath"),
         })
       );
 
       expect(mockFetch).toHaveBeenCalledWith(
-        "https://dev.azure.com/contoso/_apis/wit/$batch?api-version=5.0",
+        "https://tfs.example.com/DefaultCollection/_apis/wit/$batch?api-version=5.0",
         expect.objectContaining({
           body: expect.not.stringContaining("System.IterationPath"),
         })
@@ -2497,7 +2497,7 @@ describe("configureWorkItemTools", () => {
       if (!call) throw new Error("wit_add_child_work_items tool not registered");
       const [, , , handler] = call;
 
-      mockConnection.serverUrl = "https://dev.azure.com/contoso";
+      mockConnection.serverUrl = "https://tfs.example.com/DefaultCollection";
       (tokenProvider as jest.Mock).mockResolvedValue("fake-token");
 
       // Create 51 items to exceed the limit
@@ -2526,7 +2526,7 @@ describe("configureWorkItemTools", () => {
       if (!call) throw new Error("wit_add_child_work_items tool not registered");
       const [, , , handler] = call;
 
-      mockConnection.serverUrl = "https://dev.azure.com/contoso";
+      mockConnection.serverUrl = "https://tfs.example.com/DefaultCollection";
       (tokenProvider as jest.Mock).mockResolvedValue("fake-token");
 
       // Mock fetch for the batch API call
@@ -2553,14 +2553,14 @@ describe("configureWorkItemTools", () => {
 
       // Should include Markdown format fields
       expect(mockFetch).toHaveBeenCalledWith(
-        "https://dev.azure.com/contoso/_apis/wit/$batch?api-version=5.0",
+        "https://tfs.example.com/DefaultCollection/_apis/wit/$batch?api-version=5.0",
         expect.objectContaining({
           body: expect.stringContaining("multilineFieldsFormat/System.Description"),
         })
       );
 
       expect(mockFetch).toHaveBeenCalledWith(
-        "https://dev.azure.com/contoso/_apis/wit/$batch?api-version=5.0",
+        "https://tfs.example.com/DefaultCollection/_apis/wit/$batch?api-version=5.0",
         expect.objectContaining({
           body: expect.stringContaining("multilineFieldsFormat/Microsoft.VSTS.TCM.ReproSteps"),
         })
@@ -2574,7 +2574,7 @@ describe("configureWorkItemTools", () => {
       if (!call) throw new Error("wit_add_child_work_items tool not registered");
       const [, , , handler] = call;
 
-      mockConnection.serverUrl = "https://dev.azure.com/contoso";
+      mockConnection.serverUrl = "https://tfs.example.com/DefaultCollection";
       (tokenProvider as jest.Mock).mockResolvedValue("fake-token");
 
       // Mock fetch for a failed response
@@ -2609,7 +2609,7 @@ describe("configureWorkItemTools", () => {
       if (!call) throw new Error("wit_add_child_work_items tool not registered");
       const [, , , handler] = call;
 
-      mockConnection.serverUrl = "https://dev.azure.com/contoso";
+      mockConnection.serverUrl = "https://tfs.example.com/DefaultCollection";
 
       // Mock tokenProvider to throw a non-Error object
       (tokenProvider as jest.Mock).mockRejectedValue("String error");
@@ -2953,7 +2953,7 @@ describe("configureWorkItemTools", () => {
       if (!call) throw new Error("wit_update_work_items_batch tool not registered");
       const [, , , handler] = call;
 
-      mockConnection.serverUrl = "https://dev.azure.com/contoso";
+      mockConnection.serverUrl = "https://tfs.example.com/DefaultCollection";
       (tokenProvider as jest.Mock).mockRejectedValue(new Error("Token error"));
 
       const params = {
@@ -2980,7 +2980,7 @@ describe("configureWorkItemTools", () => {
       if (!call) throw new Error("wit_work_items_link tool not registered");
       const [, , , handler] = call;
 
-      mockConnection.serverUrl = "https://dev.azure.com/contoso";
+      mockConnection.serverUrl = "https://tfs.example.com/DefaultCollection";
       (tokenProvider as jest.Mock).mockRejectedValue(new Error("Token error"));
 
       const params = {

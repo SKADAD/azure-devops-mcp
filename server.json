@@ -1,22 +1,17 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
-  "name": "com.microsoft/azure-devops",
-  "description": "The MCP server for Azure DevOps, bringing the power of Azure DevOps directly to your agents.",
+  "name": "com.microsoft/azure-devops-onprem",
+  "description": "MCP server for Azure DevOps Server 2022.2 (on-premises). Exposes ADO capabilities to MCP-compatible clients using PAT authentication.",
   "version": "2.4.0",
-  "title": "Azure DevOps",
+  "title": "Azure DevOps Server (On-Premises)",
   "packages": [
     {
       "registryType": "npm",
-      "identifier": "@microsoft/azure-devops",
+      "identifier": "@azure-devops/mcp",
       "version": "2.4.0",
       "transport": {
         "type": "stdio"
       }
     }
-  ],
-  "repository": {
-    "url": "https://github.com/microsoft/azure-devops-mcp",
-    "source": "github"
-  },
-  "websiteUrl": "https://learn.microsoft.com/en-us/azure/devops/mcp-server/mcp-server-overview"
+  ]
 }

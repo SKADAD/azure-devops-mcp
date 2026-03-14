@@ -54,7 +54,7 @@ describe("configureTestPlanTools", () => {
       getTestResultsApi: jest.fn().mockResolvedValue(mockTestResultsApi),
       getWorkItemTrackingApi: jest.fn().mockResolvedValue(mockWitApi),
       getTestApi: jest.fn().mockResolvedValue(mockTestApi),
-      serverUrl: "https://dev.azure.com/testorg",
+      serverUrl: "https://tfs.example.com/DefaultCollection",
     };
     connectionProvider = jest.fn().mockResolvedValue(mockConnection);
   });
@@ -1477,7 +1477,7 @@ describe("configureTestPlanTools", () => {
         relations: [
           {
             rel: "Microsoft.VSTS.Common.TestedBy-Reverse",
-            url: "https://dev.azure.com/testorg/proj1/_apis/wit/workItems/115304",
+            url: "https://tfs.example.com/DefaultCollection/proj1/_apis/wit/workItems/115304",
           },
         ],
       });
@@ -1502,7 +1502,7 @@ describe("configureTestPlanTools", () => {
             path: "/relations/-",
             value: {
               rel: "Microsoft.VSTS.Common.TestedBy-Reverse",
-              url: "https://dev.azure.com/testorg/proj1/_apis/wit/workItems/115304",
+              url: "https://tfs.example.com/DefaultCollection/proj1/_apis/wit/workItems/115304",
             },
           }),
         ]),
@@ -1519,7 +1519,7 @@ describe("configureTestPlanTools", () => {
             relations: [
               {
                 rel: "Microsoft.VSTS.Common.TestedBy-Reverse",
-                url: "https://dev.azure.com/testorg/proj1/_apis/wit/workItems/115304",
+                url: "https://tfs.example.com/DefaultCollection/proj1/_apis/wit/workItems/115304",
               },
             ],
           },
@@ -1596,7 +1596,7 @@ describe("configureTestPlanTools", () => {
         relations: [
           {
             rel: "Microsoft.VSTS.Common.TestedBy-Reverse",
-            url: "https://dev.azure.com/testorg/proj1/_apis/wit/workItems/115304",
+            url: "https://tfs.example.com/DefaultCollection/proj1/_apis/wit/workItems/115304",
           },
         ],
       });
@@ -1624,7 +1624,7 @@ describe("configureTestPlanTools", () => {
             path: "/relations/-",
             value: {
               rel: "Microsoft.VSTS.Common.TestedBy-Reverse",
-              url: "https://dev.azure.com/testorg/proj1/_apis/wit/workItems/115304",
+              url: "https://tfs.example.com/DefaultCollection/proj1/_apis/wit/workItems/115304",
             },
           }),
           expect.objectContaining({
